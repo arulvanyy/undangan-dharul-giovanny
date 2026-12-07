@@ -205,19 +205,13 @@
 
         <!-- Audio Latar: Satu Shaf di Belakangku - Arvian Dwi -->
         <audio id="bgMusic" loop preload="auto">
-            <source src="WhatsApp Audio 2026-12-07 at 10.56.33.mpeg" type="audio/mpeg">
+            <source src="satu-shaf-di-belakangku-arvian-dwi.mp3" type="audio/mpeg">
         </audio>
 
         <!-- Notifikasi Toast -->
         <div id="toastNotice" class="hidden fixed sm:absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-crimsonInk text-paperCream text-xs px-4 py-2 rounded-full shadow-xl text-center max-w-[90%] pointer-events-none">
             <span id="toastText"></span>
         </div>
-
-        <!-- Tombol Pengaturan (Pojok Kanan Bawah) -->
-        <button type="button" onclick="toggleSettingsModal(true)" title="Atur Foto, Nama & Lagu" class="fixed sm:absolute bottom-3 right-3 z-50 bg-paperCream/95 hover:bg-white text-crimsonInk border border-crimsonInk/35 rounded-full px-3 py-1.5 text-[11px] font-semibold flex items-center gap-1.5 shadow-md transition active:scale-95">
-            <i class="fa-solid fa-sliders"></i>
-            <span>Atur Foto, Nama &amp; Lagu</span>
-        </button>
 
         <!-- ===================================================================== -->
         <!-- SLIDE 1: COVER UNDANGAN ("THESE KIDS ARE GETTING MARRIED")            -->
@@ -258,7 +252,7 @@
                 <!-- 2 Bingkai Polaroid yang Dipegang -->
                 <div class="relative z-10 grid grid-cols-2 gap-2 w-40 sm:w-44 -mb-2.5">
                     <!-- Polaroid Kiri (Dharul) -->
-                    <label title="Klik untuk pasang foto Dharul" class="cursor-pointer bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 -rotate-6 hover:rotate-0 transition">
+                    <div class="bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 -rotate-6">
                         <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
                             <img id="imgPolaroidLeft" src="" alt="Foto Polaroid Dharul" class="hidden w-full h-full object-cover">
                             <div id="placeholderPolaroidLeft" class="flex flex-col items-center justify-center text-crimsonInk/75 p-1">
@@ -266,14 +260,12 @@
                                     <circle cx="18" cy="13" r="6" />
                                     <path d="M7 31 C8 23, 28 23, 29 31" />
                                 </svg>
-                                <span class="text-[9px] font-hand mt-0.5">+ Foto Dharul</span>
                             </div>
                         </div>
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgPolaroidLeft', 'placeholderPolaroidLeft')" class="hidden">
-                    </label>
+                    </div>
 
                     <!-- Polaroid Kanan (Giovanny) -->
-                    <label title="Klik untuk pasang foto Giovanny" class="cursor-pointer bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 rotate-6 hover:rotate-0 transition">
+                    <div class="bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 rotate-6">
                         <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
                             <img id="imgPolaroidRight" src="" alt="Foto Polaroid Giovanny" class="hidden w-full h-full object-cover">
                             <div id="placeholderPolaroidRight" class="flex flex-col items-center justify-center text-crimsonInk/75 p-1">
@@ -282,11 +274,9 @@
                                     <path d="M8 31 C9 23, 27 23, 28 31" />
                                     <path d="M12 11 C12 6, 24 6, 24 11" />
                                 </svg>
-                                <span class="text-[9px] font-hand mt-0.5">+ Foto Giovanny</span>
                             </div>
                         </div>
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgPolaroidRight', 'placeholderPolaroidRight')" class="hidden">
-                    </label>
+                    </div>
                 </div>
 
                 <!-- Ilustrasi Garis Tangan Mempelai Pria Berjas/Sneakers & Mempelai Wanita Bergaun -->
@@ -341,39 +331,8 @@
         <!-- ===================================================================== -->
         <div id="slidesWrapper" class="relative z-20 w-full h-full flex flex-col justify-between opacity-0 scale-[0.985] pointer-events-none">
 
-            <!-- Header Navigasi Atas: Progress 7 Slide + Tombol Cover, Musik & Auto-Slide -->
-            <header class="relative z-30 pt-3.5 px-4 pb-2 bg-paperCream/90 backdrop-blur-sm border-b border-crimsonInk/10">
-                <div class="grid grid-cols-7 gap-1 mb-2.5">
-                    <button type="button" onclick="closeInvitation()" title="Kembali ke Slide 1 (Cover)" class="h-1.5 bg-crimsonInk rounded-full cursor-pointer"></button>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-1" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-2" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-3" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-4" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-5" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                    <div class="h-1.5 bg-crimsonInk/15 rounded-full overflow-hidden"><div id="prog-6" class="h-full bg-crimsonInk w-0 transition-all duration-100 ease-linear"></div></div>
-                </div>
-
-                <div class="flex items-center justify-between gap-1.5 text-xs">
-                    <button type="button" onclick="closeInvitation()" title="Kembali ke Slide 1 (Cover)" class="flex items-center gap-1 text-crimsonInk bg-crimsonInk/10 hover:bg-crimsonInk/15 px-2.5 py-1 rounded-full font-semibold transition active:scale-95 shrink-0">
-                        <i class="fa-solid fa-house text-[10px]"></i>
-                        <span>Cover</span>
-                    </button>
-
-                    <button type="button" id="btnMusicToggle" onclick="toggleMusic()" title="Satu Shaf di Belakangku - Arvian Dwi" class="flex items-center gap-1.5 bg-white/85 hover:bg-white text-crimsonInk border border-crimsonInk/30 px-2.5 py-1 rounded-full transition active:scale-95 min-w-0 max-w-[175px]">
-                        <i id="musicDiscIcon" class="fa-solid fa-compact-disc text-xs shrink-0"></i>
-                        <span id="musicTitleLabel" class="truncate text-[10px] sm:text-[11px] font-semibold">Satu Shaf di Belakangku</span>
-                        <i id="musicStateIcon" class="fa-solid fa-volume-xmark text-[10px] shrink-0"></i>
-                    </button>
-
-                    <button type="button" id="btnAutoSlideToggle" onclick="toggleAutoSlide()" class="flex items-center gap-1 bg-crimsonInk/15 hover:bg-crimsonInk/25 text-crimsonInk border border-crimsonInk/35 px-2.5 py-1 rounded-full font-semibold transition active:scale-95 shrink-0">
-                        <i id="autoSlideIcon" class="fa-solid fa-pause text-[10px]"></i>
-                        <span id="autoSlideLabel" class="text-[11px]">Auto: ON</span>
-                    </button>
-                </div>
-            </header>
-
             <!-- Viewport 6 Slide Isi (Index 1..6 = Slide 2..7) -->
-            <div id="slideTouchArea" class="relative flex-1 w-full overflow-hidden px-4 py-2 flex items-center justify-center">
+            <div id="slideTouchArea" class="relative flex-1 w-full overflow-hidden px-4 pt-4 pb-2 flex items-center justify-center">
 
                 <!-- =========================================================== -->
                 <!-- SLIDE 2 (Index 1): SAVE THE DATE! & QS. AR-RUM: 21          -->
@@ -451,14 +410,12 @@
                                 <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
                                 <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
                             </svg>
-                            <label title="Klik untuk pasang foto Dharul" class="cursor-pointer relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center block">
+                            <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
                                 <img id="imgGroomFrame" src="" alt="Foto Dharul" class="hidden w-full h-full object-cover">
                                 <div id="placeholderGroomFrame" class="flex flex-col items-center text-crimsonInk/75 p-1">
                                     <i class="fa-solid fa-camera text-sm"></i>
-                                    <span class="font-hand text-[10px] mt-0.5">Foto Dharul</span>
                                 </div>
-                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgGroomFrame', 'placeholderGroomFrame')" class="hidden">
-                            </label>
+                            </div>
                         </div>
 
                         <div class="flex-1 min-w-0 text-left">
@@ -487,14 +444,12 @@
                                 <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
                                 <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
                             </svg>
-                            <label title="Klik untuk pasang foto Giovanny" class="cursor-pointer relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center block">
+                            <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
                                 <img id="imgBrideFrame" src="" alt="Foto Giovanny" class="hidden w-full h-full object-cover">
                                 <div id="placeholderBrideFrame" class="flex flex-col items-center text-crimsonInk/75 p-1">
                                     <i class="fa-solid fa-camera text-sm"></i>
-                                    <span class="font-hand text-[10px] mt-0.5">Foto Giovanny</span>
                                 </div>
-                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgBrideFrame', 'placeholderBrideFrame')" class="hidden">
-                            </label>
+                            </div>
                         </div>
                     </div>
 
@@ -606,7 +561,7 @@
 
                     <!-- Tombol Pill Lihat Lokasi (Terhubung Langsung ke URL Google Maps Pengguna) -->
                     <div class="stagger-item stagger-5 mt-1.5">
-                        <a href="https://maps.app.goo.gl/DbzEFBndJQjhX8DB6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-2 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
+                        <a href="https://maps.app.goo.gl/9wiHmvmYdFoA2iVW9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-2 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
                             <i class="fa-solid fa-location-dot text-xs"></i>
                             <span>Lihat Lokasi</span>
                         </a>
@@ -781,34 +736,28 @@
                     <div class="stagger-item stagger-2 w-24 sm:w-28 flex flex-col justify-center items-center shrink-0">
                         <div class="w-full bg-crimsonInk p-1.5 rounded-md rotate-3 shadow-lg space-y-1.5">
                             <!-- Slot Foto 1 -->
-                            <label title="Klik untuk pasang foto strip 1" class="cursor-pointer block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
                                 <img id="imgStrip1" src="" alt="Foto Strip 1" class="hidden w-full h-full object-cover">
                                 <div id="placeholderStrip1" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
                                     <i class="fa-solid fa-camera text-xs"></i>
-                                    <span class="font-hand text-[10px]">Foto 1</span>
                                 </div>
-                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip1', 'placeholderStrip1')" class="hidden">
-                            </label>
+                            </div>
 
                             <!-- Slot Foto 2 -->
-                            <label title="Klik untuk pasang foto strip 2" class="cursor-pointer block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
                                 <img id="imgStrip2" src="" alt="Foto Strip 2" class="hidden w-full h-full object-cover">
                                 <div id="placeholderStrip2" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
                                     <i class="fa-solid fa-camera text-xs"></i>
-                                    <span class="font-hand text-[10px]">Foto 2</span>
                                 </div>
-                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip2', 'placeholderStrip2')" class="hidden">
-                            </label>
+                            </div>
 
                             <!-- Slot Foto 3 -->
-                            <label title="Klik untuk pasang foto strip 3" class="cursor-pointer block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
                                 <img id="imgStrip3" src="" alt="Foto Strip 3" class="hidden w-full h-full object-cover">
                                 <div id="placeholderStrip3" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
                                     <i class="fa-solid fa-camera text-xs"></i>
-                                    <span class="font-hand text-[10px]">Foto 3</span>
                                 </div>
-                                <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip3', 'placeholderStrip3')" class="hidden">
-                            </label>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -836,83 +785,6 @@
                     <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
             </footer>
-        </div>
-
-        <!-- ===================================================================== -->
-        <!-- MODAL PENGATURAN FOTO, NAMA ORANG TUA, REKENING & LAGU                -->
-        <!-- ===================================================================== -->
-        <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-paperCream border-2 border-crimsonInk/40 rounded-3xl w-full max-w-sm p-5 text-left shadow-2xl max-h-[86vh] overflow-y-auto text-inkBody">
-                <div class="flex items-center justify-between mb-2.5">
-                    <h3 class="brush-title text-2xl">Atur Foto, Nama &amp; Lagu</h3>
-                    <button type="button" onclick="toggleSettingsModal(false)" class="w-8 h-8 rounded-full bg-crimsonInk/10 text-crimsonInk flex items-center justify-center">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                <p class="text-xs text-inkMuted mb-3.5 leading-relaxed">
-                    Sesuaikan foto, detail nama orang tua, nomor rekening, dan file MP3 <strong>"Satu Shaf di Belakangku - Arvian Dwi"</strong>. Tersimpan otomatis di perangkat Anda.
-                </p>
-
-                <div class="space-y-3 text-xs">
-                    <!-- Upload Musik Latar -->
-                    <div class="bg-paperWarm p-3 rounded-2xl border border-crimsonInk/30">
-                        <label class="block font-semibold text-crimsonInk mb-1">
-                            <i class="fa-solid fa-music mr-1"></i>Musik Latar (Satu Shaf di Belakangku)
-                        </label>
-                        <input type="file" accept="audio/*" onchange="handleAudioUpload(event)" class="w-full text-inkMuted file:mr-2.5 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-crimsonInk file:text-paperCream cursor-pointer">
-                        <p id="audioFileStatus" class="text-[10px] text-emerald-700 font-medium mt-1.5 hidden"></p>
-                    </div>
-
-                    <!-- Edit Nama Orang Tua & Rekening -->
-                    <div class="bg-paperWarm p-3 rounded-2xl border border-crimsonInk/25 space-y-2">
-                        <label class="block font-semibold text-crimsonInk">Detail Orang Tua &amp; Rekening</label>
-                        <div>
-                            <span class="text-[11px] text-inkMuted">Orang Tua Dharul:</span>
-                            <input type="text" id="inputGroomParents" value="Putra dari Bapak & Ibu" oninput="updateCustomText('groomParentsText', this.value, true)" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-crimsonInk/30 bg-white text-xs">
-                        </div>
-                        <div>
-                            <span class="text-[11px] text-inkMuted">Orang Tua Giovanny:</span>
-                            <input type="text" id="inputBrideParents" value="Putri dari Bapak & Ibu" oninput="updateCustomText('brideParentsText', this.value, true)" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-crimsonInk/30 bg-white text-xs">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <span class="text-[11px] text-inkMuted">No. DANA (Dharul):</span>
-                                <input type="text" id="inputAccNum1" value="0812-3456-7890" oninput="updateCustomText('accNum1', this.value, false)" class="mt-0.5 w-full px-2 py-1 rounded-lg border border-crimsonInk/30 bg-white text-xs">
-                            </div>
-                            <div>
-                                <span class="text-[11px] text-inkMuted">No. Rek BRI (Giovanny):</span>
-                                <input type="text" id="inputAccNum2" value="1234-01-005678-53-9" oninput="updateCustomText('accNum2', this.value, false)" class="mt-0.5 w-full px-2 py-1 rounded-lg border border-crimsonInk/30 bg-white text-xs">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Polaroid Cover -->
-                    <div class="bg-paperWarm p-3 rounded-2xl border border-crimsonInk/20 space-y-2">
-                        <label class="block font-semibold text-crimsonInk">1. Foto Polaroid Cover (Slide 1)</label>
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgPolaroidLeft', 'placeholderPolaroidLeft')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgPolaroidRight', 'placeholderPolaroidRight')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                    </div>
-
-                    <!-- Foto Mempelai Slide 3 -->
-                    <div class="bg-paperWarm p-3 rounded-2xl border border-crimsonInk/20 space-y-2">
-                        <label class="block font-semibold text-crimsonInk">2. Foto Mempelai (Slide 3)</label>
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgGroomFrame', 'placeholderGroomFrame')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgBrideFrame', 'placeholderBrideFrame')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                    </div>
-
-                    <!-- Foto Strip Slide 7 -->
-                    <div class="bg-paperWarm p-3 rounded-2xl border border-crimsonInk/20 space-y-1.5">
-                        <label class="block font-semibold text-crimsonInk">3. Foto Strip Penutup (Slide 7)</label>
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip1', 'placeholderStrip1')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip2', 'placeholderStrip2')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                        <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'imgStrip3', 'placeholderStrip3')" class="w-full text-inkMuted file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:bg-crimsonInk/15 file:text-crimsonInk">
-                    </div>
-                </div>
-
-                <button type="button" onclick="toggleSettingsModal(false)" class="mt-4 w-full py-2.5 rounded-full bg-crimsonInk text-paperCream font-bold text-xs uppercase tracking-wider shadow">
-                    Selesai
-                </button>
-            </div>
         </div>
 
     </main>
@@ -1180,11 +1052,11 @@
                     slideEl.classList.remove('slide-hidden', 'slide-exiting');
                     void slideEl.offsetWidth;
                     slideEl.classList.add('slide-active');
-                    dotEl.className = 'w-4 h-2 rounded-full bg-crimsonInk transition-all duration-500';
+                    if (dotEl) dotEl.className = 'w-4 h-2 rounded-full bg-crimsonInk transition-all duration-500';
                 } else if (i === prevIndex && prevIndex !== currentSlide) {
                     slideEl.classList.remove('slide-active', 'slide-hidden');
                     slideEl.classList.add('slide-exiting');
-                    dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
+                    if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
 
                     exitCleanupTimers[i] = setTimeout(() => {
                         if (currentSlide !== i) {
@@ -1195,15 +1067,17 @@
                 } else {
                     slideEl.classList.remove('slide-active', 'slide-exiting');
                     slideEl.classList.add('slide-hidden');
-                    dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
+                    if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
                 }
 
-                if (i < currentSlide) {
-                    progEl.style.width = '100%';
-                } else if (i > currentSlide) {
-                    progEl.style.width = '0%';
-                } else {
-                    progEl.style.width = isAutoSlide ? '0%' : '100%';
+                if (progEl) {
+                    if (i < currentSlide) {
+                        progEl.style.width = '100%';
+                    } else if (i > currentSlide) {
+                        progEl.style.width = '0%';
+                    } else {
+                        progEl.style.width = isAutoSlide ? '0%' : '100%';
+                    }
                 }
             }
         }
@@ -1319,114 +1193,6 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        function toggleSettingsModal(show) {
-            const modal = document.getElementById('settingsModal');
-            if (!modal) return;
-            if (show) modal.classList.remove('hidden');
-            else modal.classList.add('hidden');
-        }
-
-        function handlePhotoUpload(event, imgElementId, placeholderElementId) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imgEl = document.getElementById(imgElementId);
-                const placeholderEl = placeholderElementId ? document.getElementById(placeholderElementId) : null;
-                const dataUrl = e.target.result;
-
-                if (imgEl) {
-                    imgEl.src = dataUrl;
-                    imgEl.classList.remove('hidden');
-                }
-                if (placeholderEl) {
-                    placeholderEl.classList.add('hidden');
-                }
-
-                try {
-                    localStorage.setItem('dg_photo_' + imgElementId, dataUrl);
-                    showToast('Foto berhasil dipasang & disimpan!');
-                } catch (err) {
-                    showToast('Foto berhasil dipasang!');
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // Penyimpanan Audio di IndexedDB
-        function openAudioDB() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) return reject('IndexedDB tidak didukung');
-                const request = indexedDB.open('DharulGiovannyMediaDB', 1);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('audioStore')) {
-                        db.createObjectStore('audioStore');
-                    }
-                };
-                request.onsuccess = (e) => resolve(e.target.result);
-                request.onerror = (e) => reject(e.target.error);
-            });
-        }
-
-        async function saveAudioToDB(file) {
-            try {
-                const db = await openAudioDB();
-                const tx = db.transaction('audioStore', 'readwrite');
-                tx.objectStore('audioStore').put({ blob: file, name: file.name }, 'bgMusicFile');
-            } catch (e) {}
-        }
-
-        async function loadSavedAudioFromDB() {
-            try {
-                const db = await openAudioDB();
-                const tx = db.transaction('audioStore', 'readonly');
-                const req = tx.objectStore('audioStore').get('bgMusicFile');
-                req.onsuccess = () => {
-                    const data = req.result;
-                    if (data && data.blob) {
-                        applyAudioBlob(data.blob, data.name, false);
-                    }
-                };
-            } catch (e) {}
-        }
-
-        function applyAudioBlob(blob, fileName, autoPlayNow) {
-            const bgMusic = document.getElementById('bgMusic');
-            const statusEl = document.getElementById('audioFileStatus');
-            const titleLabel = document.getElementById('musicTitleLabel');
-
-            if (currentAudioObjectUrl) {
-                URL.revokeObjectURL(currentAudioObjectUrl);
-            }
-            currentAudioObjectUrl = URL.createObjectURL(blob);
-
-            if (bgMusic) {
-                bgMusic.src = currentAudioObjectUrl;
-                bgMusic.load();
-            }
-            if (statusEl) {
-                statusEl.textContent = `Lagu terpasang: ${fileName}`;
-                statusEl.classList.remove('hidden');
-            }
-            if (titleLabel && fileName) {
-                titleLabel.textContent = fileName.replace(/\.[^/.]+$/, '');
-            }
-            if (autoPlayNow) {
-                playBackgroundMusic();
-            }
-        }
-
-        function handleAudioUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            saveAudioToDB(file);
-            applyAudioBlob(file, file.name, true);
-            showToast(`Lagu "${file.name}" berhasil dipasang!`);
-        }
-
         // Muat foto & data tersimpan saat halaman dibuka
         window.addEventListener('DOMContentLoaded', () => {
             const photoSlots = [
@@ -1469,8 +1235,6 @@
                     if (inp) inp.value = savedVal;
                 }
             });
-
-            loadSavedAudioFromDB();
         });
     </script>
 </body>
