@@ -659,9 +659,127 @@
                 </article>
 
                 <!-- =========================================================== -->
-                <!-- SLIDE 5 (Index 4): WEDDING GIFT                               -->
+                <!-- SLIDE 5 (Index 4): LOVE STORY                                 -->
                 <!-- =========================================================== -->
-                <article id="slide-4" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-1.5">
+                <article id="slide-4" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-left overflow-y-auto py-2">
+                    <h2 class="line-reveal brush-title text-3xl sm:text-4xl text-center w-full mb-3.5" style="--line-delay: 0.12s;">
+                        Love Story
+                    </h2>
+
+                    <!-- Timeline Vertikal Merah dengan 3 Penanda Hati -->
+                    <div class="relative pl-6 space-y-3.5 border-l-2 border-crimsonInk/65 ml-3 max-w-[335px]">
+                        <!-- Tahap 1 -->
+                        <div class="stagger-item stagger-2 relative">
+                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                                <i class="fa-solid fa-heart"></i>
+                            </span>
+                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.32s;">Awal Pertemuan</h3>
+                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.52s;">
+                                Tidak ada yang benar-benar kebetulan di dunia ini. Pertemuan Dharul &amp; Giovanny hadir dengan cara yang sederhana, hangat, dan penuh makna di waktu yang tepat.
+                            </p>
+                        </div>
+
+                        <!-- Tahap 2 -->
+                        <div class="stagger-item stagger-3 relative">
+                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                                <i class="fa-solid fa-heart"></i>
+                            </span>
+                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.78s;">Perjalanan Bersama</h3>
+                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.98s;">
+                                Seiring berjalannya waktu, cerita kecil yang kami lalui tumbuh menjadi saling pengertian, tawa, dan dukungan untuk terus melangkah berdampingan.
+                            </p>
+                        </div>
+
+                        <!-- Tahap 3 -->
+                        <div class="stagger-item stagger-4 relative">
+                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                                <i class="fa-solid fa-heart"></i>
+                            </span>
+                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 1.24s;">Komitmen</h3>
+                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 1.44s;">
+                                Dengan rasa syukur dan keyakinan, kami memilih untuk mengikat janji suci dan memulai babak baru menuju keluarga yang sakinah, mawaddah, warahmah.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- =========================================================== -->
+                <!-- SLIDE 6 (Index 5): KONFIRMASI KEHADIRAN (RSVP) & UCAPAN       -->
+                <!-- =========================================================== -->
+                <article id="slide-5" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-start text-center overflow-y-auto py-1.5">
+                    <h2 class="stagger-item stagger-1 brush-title text-2xl sm:text-3xl mb-0.5">
+                        Kehadiran &amp; Ucapan
+                    </h2>
+                    <p class="stagger-item stagger-1 font-sans text-[11px] sm:text-xs text-inkBody mb-2.5 max-w-[325px]">
+                        Bagikan harapan dan ucapan terbaik Anda bersama kami
+                    </p>
+
+                    <!-- Form RSVP & Ucapan sesuai desain referensi -->
+                    <form id="rsvpWishForm" onsubmit="submitRsvpWish(event)" class="stagger-item stagger-2 w-full max-w-[345px] bg-white/40 border border-crimsonInk/10 rounded-2xl p-3 text-left space-y-2.5">
+                        <div>
+                            <label for="guestNameInput" class="block font-sans text-xs text-crimsonInk mb-1">Nama</label>
+                            <input type="text" id="guestNameInput" required maxlength="45" placeholder="Nama Anda" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-crimsonInk">
+                        </div>
+
+                        <div>
+                            <p class="font-sans text-xs text-crimsonInk mb-1.5">Apakah Anda akan hadir?</p>
+                            <div class="flex items-center gap-5">
+                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
+                                    <input type="radio" name="guestAttendance" value="Akan Hadir" checked onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
+                                    <span>Akan Hadir</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
+                                    <input type="radio" name="guestAttendance" value="Tidak Hadir" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
+                                    <span>Tidak Hadir</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="guestWishInput" class="block font-sans text-xs text-crimsonInk mb-1">Pesan &amp; Ucapan</label>
+                            <textarea id="guestWishInput" required rows="3" maxlength="250" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody focus:outline-none focus:ring-1 focus:ring-crimsonInk resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-2 px-4 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-sans font-medium text-xs sm:text-sm shadow transition active:scale-95">
+                            Kirim
+                        </button>
+                    </form>
+
+                    <!-- Daftar Ucapan & Harapan + Ilustrasi Meja di Pojok Kanan -->
+                    <div class="stagger-item stagger-3 relative w-full max-w-[345px] mt-3 flex-1 min-h-[120px] flex flex-col text-left">
+                        <h3 class="font-sans font-bold text-sm sm:text-base text-crimsonInk mb-1.5">
+                            Ucapan &amp; Harapan
+                        </h3>
+
+                        <div id="wishesListContainer" class="relative z-10 flex-1 overflow-y-auto space-y-2 pr-1 max-h-[145px]">
+                            <!-- Diisi otomatis via JavaScript -->
+                        </div>
+
+                        <!-- Ilustrasi Garis Tangan Meja, Botol & Gelas di Pojok Kanan Bawah -->
+                        <svg class="w-16 h-20 text-crimsonInk absolute -right-2 -bottom-1 z-20 pointer-events-none select-none" viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Botol kiri -->
+                            <path d="M18 10 H24 V18 L27 23 V42 H15 V23 L18 18 Z" />
+                            <line x1="15" y1="29" x2="27" y2="29" />
+                            <!-- Bingkai menu / foto kecil di tengah -->
+                            <rect x="33" y="16" width="16" height="22" rx="1.5" />
+                            <circle cx="41" cy="24" r="3" />
+                            <line x1="36" y1="32" x2="46" y2="32" />
+                            <!-- Gelas anggur di kanan -->
+                            <path d="M55 24 H65 L64 31 C63.5 34, 56.5 34, 56 31 Z" />
+                            <line x1="60" y1="34" x2="60" y2="42" />
+                            <line x1="56" y1="42" x2="64" y2="42" />
+                            <!-- Taplak meja menjuntai -->
+                            <path d="M8 43 H72 L75 72 C62 66, 48 66, 38 72 C28 66, 16 66, 6 72 Z" />
+                            <!-- Kaki meja melengkung -->
+                            <path d="M24 70 L18 88 H12 M34 71 L32 88 M48 71 L52 88 M58 70 L64 88 H70" />
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- =========================================================== -->
+                <!-- SLIDE 7 (Index 6): WEDDING GIFT                               -->
+                <!-- =========================================================== -->
+                <article id="slide-6" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-1.5">
                     <h2 class="brush-title text-3xl sm:text-4xl mb-1.5">
                         <span class="block line-reveal" style="--line-delay: 0.14s;">Wedding</span>
                         <span class="block line-reveal" style="--line-delay: 0.32s;">Gift</span>
@@ -738,124 +856,6 @@
                         <i class="fa-brands fa-whatsapp text-sm"></i>
                         <span>Nomor WhatsApp</span>
                     </a>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 6 (Index 5): LOVE STORY                                 -->
-                <!-- =========================================================== -->
-                <article id="slide-5" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-left overflow-y-auto py-2">
-                    <h2 class="line-reveal brush-title text-3xl sm:text-4xl text-center w-full mb-3.5" style="--line-delay: 0.12s;">
-                        Love Story
-                    </h2>
-
-                    <!-- Timeline Vertikal Merah dengan 3 Penanda Hati -->
-                    <div class="relative pl-6 space-y-3.5 border-l-2 border-crimsonInk/65 ml-3 max-w-[335px]">
-                        <!-- Tahap 1 -->
-                        <div class="stagger-item stagger-2 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.32s;">Awal Pertemuan</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.52s;">
-                                Tidak ada yang benar-benar kebetulan di dunia ini. Pertemuan Dharul &amp; Giovanny hadir dengan cara yang sederhana, hangat, dan penuh makna di waktu yang tepat.
-                            </p>
-                        </div>
-
-                        <!-- Tahap 2 -->
-                        <div class="stagger-item stagger-3 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.78s;">Perjalanan Bersama</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.98s;">
-                                Seiring berjalannya waktu, cerita kecil yang kami lalui tumbuh menjadi saling pengertian, tawa, dan dukungan untuk terus melangkah berdampingan.
-                            </p>
-                        </div>
-
-                        <!-- Tahap 3 -->
-                        <div class="stagger-item stagger-4 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 1.24s;">Komitmen</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 1.44s;">
-                                Dengan rasa syukur dan keyakinan, kami memilih untuk mengikat janji suci dan memulai babak baru menuju keluarga yang sakinah, mawaddah, warahmah.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 7 (Index 6): KONFIRMASI KEHADIRAN (RSVP) & UCAPAN       -->
-                <!-- =========================================================== -->
-                <article id="slide-6" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-start text-center overflow-y-auto py-1.5">
-                    <h2 class="stagger-item stagger-1 brush-title text-2xl sm:text-3xl mb-0.5">
-                        Kehadiran &amp; Ucapan
-                    </h2>
-                    <p class="stagger-item stagger-1 font-sans text-[11px] sm:text-xs text-inkBody mb-2.5 max-w-[325px]">
-                        Bagikan harapan dan ucapan terbaik Anda bersama kami
-                    </p>
-
-                    <!-- Form RSVP & Ucapan sesuai desain referensi -->
-                    <form id="rsvpWishForm" onsubmit="submitRsvpWish(event)" class="stagger-item stagger-2 w-full max-w-[345px] bg-white/40 border border-crimsonInk/10 rounded-2xl p-3 text-left space-y-2.5">
-                        <div>
-                            <label for="guestNameInput" class="block font-sans text-xs text-crimsonInk mb-1">Nama</label>
-                            <input type="text" id="guestNameInput" required maxlength="45" placeholder="Nama Anda" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-crimsonInk">
-                        </div>
-
-                        <div>
-                            <p class="font-sans text-xs text-crimsonInk mb-1.5">Apakah Anda akan hadir?</p>
-                            <div class="flex items-center gap-5">
-                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
-                                    <input type="radio" name="guestAttendance" value="Akan Hadir" checked onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
-                                    <span>Akan Hadir</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
-                                    <input type="radio" name="guestAttendance" value="Tidak Hadir" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
-                                    <span>Tidak Hadir</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="guestWishInput" class="block font-sans text-xs text-crimsonInk mb-1">Pesan &amp; Ucapan</label>
-                            <textarea id="guestWishInput" required rows="3" maxlength="250" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody focus:outline-none focus:ring-1 focus:ring-crimsonInk resize-none"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-2 px-4 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-sans font-medium text-xs sm:text-sm shadow transition active:scale-95">
-                            Kirim
-                        </button>
-                    </form>
-
-                    <!-- Daftar Ucapan & Harapan + Ilustrasi Meja di Pojok Kanan -->
-                    <div class="stagger-item stagger-3 relative w-full max-w-[345px] mt-3 flex-1 min-h-[120px] flex flex-col text-left">
-                        <h3 class="font-sans font-bold text-sm sm:text-base text-crimsonInk mb-1.5">
-                            Ucapan &amp; Harapan
-                        </h3>
-
-                        <div id="wishesListContainer" class="relative z-10 flex-1 overflow-y-auto space-y-2 pr-1 max-h-[145px]">
-                            <!-- Diisi otomatis via JavaScript -->
-                        </div>
-
-                        <!-- Ilustrasi Garis Tangan Meja, Botol & Gelas di Pojok Kanan Bawah -->
-                        <svg class="w-16 h-20 text-crimsonInk absolute -right-2 -bottom-1 z-20 pointer-events-none select-none" viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Botol kiri -->
-                            <path d="M18 10 H24 V18 L27 23 V42 H15 V23 L18 18 Z" />
-                            <line x1="15" y1="29" x2="27" y2="29" />
-                            <!-- Bingkai menu / foto kecil di tengah -->
-                            <rect x="33" y="16" width="16" height="22" rx="1.5" />
-                            <circle cx="41" cy="24" r="3" />
-                            <line x1="36" y1="32" x2="46" y2="32" />
-                            <!-- Gelas anggur di kanan -->
-                            <path d="M55 24 H65 L64 31 C63.5 34, 56.5 34, 56 31 Z" />
-                            <line x1="60" y1="34" x2="60" y2="42" />
-                            <line x1="56" y1="42" x2="64" y2="42" />
-                            <!-- Taplak meja menjuntai -->
-                            <path d="M8 43 H72 L75 72 C62 66, 48 66, 38 72 C28 66, 16 66, 6 72 Z" />
-                            <!-- Kaki meja melengkung -->
-                            <path d="M24 70 L18 88 H12 M34 71 L32 88 M48 71 L52 88 M58 70 L64 88 H70" />
-                        </svg>
-                    </div>
                 </article>
 
                 <!-- =========================================================== -->
@@ -943,9 +943,9 @@
                     <button type="button" onclick="goToSlide(1)" id="dot-1" title="Slide 2: Save The Date & QS. Ar-Rum: 21" class="w-4 h-2 rounded-full bg-crimsonInk transition-all"></button>
                     <button type="button" onclick="goToSlide(2)" id="dot-2" title="Slide 3: Bride & Groom" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
                     <button type="button" onclick="goToSlide(3)" id="dot-3" title="Slide 4: Kalender & Lokasi" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(4)" id="dot-4" title="Slide 5: Wedding Gift" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(5)" id="dot-5" title="Slide 6: Love Story" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(6)" id="dot-6" title="Slide 7: Kehadiran & Ucapan" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                    <button type="button" onclick="goToSlide(4)" id="dot-4" title="Slide 5: Love Story" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                    <button type="button" onclick="goToSlide(5)" id="dot-5" title="Slide 6: Kehadiran & Ucapan" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                    <button type="button" onclick="goToSlide(6)" id="dot-6" title="Slide 7: Wedding Gift" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
                     <button type="button" onclick="goToSlide(7)" id="dot-7" title="Slide 8: Our Big Day Awaits" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
                 </div>
 
