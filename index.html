@@ -95,14 +95,14 @@
             max-width: 100%;
         }
 
-        /* Bingkai oval bergelombang ala referensi Slide 3 */
+        /* Bingkai oval bergelombang ala referensi Bagian 3 */
         .scallop-oval {
             border: 2.5px dashed #8F1D18;
             border-radius: 47% 53% 49% 51% / 44% 46% 54% 56%;
             box-shadow: 0 0 0 3px #F7F3EE, 0 0 0 5px rgba(143, 29, 24, 0.45);
         }
 
-        /* Bingkai kartu tiket Wedding Gift ala referensi Slide 5 */
+        /* Bingkai kartu tiket Wedding Gift */
         .ticket-card {
             border: 2px solid #8F1D18;
             border-radius: 14px;
@@ -124,49 +124,23 @@
             animation: pulseMaroon 2.8s infinite ease-in-out;
         }
 
-        /* Animasi piringan musik berputar */
-        @keyframes spinVinyl {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .vinyl-spin {
-            animation: spinVinyl 4.5s linear infinite;
+        /* Mode Gulir Vertikal ke Bawah */
+        .vertical-scroll-feed {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Transisi sinematik lambat (~1.45s cubic-bezier halus) */
-        #coverScreen,
-        #slidesWrapper,
         .slide-panel {
-            transition: opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
+            min-height: 100%;
+            width: 100%;
+            flex-shrink: 0;
+            position: relative;
         }
 
-        .slide-hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: translate3d(0, 18px, 0) scale(0.99);
-            z-index: 10;
-        }
-
-        .slide-exiting {
-            opacity: 0;
-            pointer-events: none;
-            transform: translate3d(0, -14px, 0) scale(1.005);
-            z-index: 15;
-        }
-
-        .slide-active {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translate3d(0, 0, 0) scale(1);
-            z-index: 20;
-        }
-
-        /* Kemunculan elemen bertahap di dalam setiap slide */
+        /* Kemunculan elemen bertahap di dalam setiap bagian */
         .slide-panel .stagger-item {
             opacity: 0;
-            transform: translate3d(0, 12px, 0);
+            transform: translate3d(0, 16px, 0);
             transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
                         transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
@@ -177,21 +151,21 @@
             transform: translate3d(0, 0, 0);
         }
 
-        .slide-panel.slide-active .stagger-1 { transition-delay: 0.16s; }
-        .slide-panel.slide-active .stagger-2 { transition-delay: 0.36s; }
-        .slide-panel.slide-active .stagger-3 { transition-delay: 0.56s; }
-        .slide-panel.slide-active .stagger-4 { transition-delay: 0.76s; }
-        .slide-panel.slide-active .stagger-5 { transition-delay: 0.96s; }
+        .slide-panel.slide-active .stagger-1 { transition-delay: 0.14s; }
+        .slide-panel.slide-active .stagger-2 { transition-delay: 0.32s; }
+        .slide-panel.slide-active .stagger-3 { transition-delay: 0.50s; }
+        .slide-panel.slide-active .stagger-4 { transition-delay: 0.68s; }
+        .slide-panel.slide-active .stagger-5 { transition-delay: 0.86s; }
 
-        /* Animasi kalimat/baris muncul satu per satu secara perlahan & sangat halus (Slide 2 - Slide 8, kecuali Slide 7) */
+        /* Animasi kalimat/baris muncul satu per satu secara perlahan & sangat halus (Bagian 2 - Bagian 8, kecuali Bagian 6 Ucapan) */
         .slide-panel .line-reveal {
             opacity: 0;
-            transform: translate3d(0, 10px, 0);
+            transform: translate3d(0, 12px, 0);
             filter: blur(1.5px);
             transition: opacity 1.55s cubic-bezier(0.16, 1, 0.3, 1),
                         transform 1.55s cubic-bezier(0.16, 1, 0.3, 1),
                         filter 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: calc(var(--line-delay, 0.15s) * 1.25);
+            transition-delay: calc(var(--line-delay, 0.15s) * 1.2);
             will-change: opacity, transform, filter;
         }
 
@@ -232,747 +206,716 @@
         </div>
 
         <!-- ===================================================================== -->
-        <!-- SLIDE 1: COVER UNDANGAN ("THESE KIDS ARE GETTING MARRIED")            -->
+        <!-- AREA KONTEN GULIR VERTIKAL KE BAWAH (BAGIAN 1 - BAGIAN 8)             -->
         <!-- ===================================================================== -->
-        <section id="coverScreen" class="absolute inset-0 z-30 flex flex-col items-center justify-between px-5 pt-7 pb-14 sm:pb-12 opacity-100 scale-100 pointer-events-auto text-center overflow-y-auto">
+        <div id="verticalScrollContainer" class="vertical-scroll-feed relative z-20 w-full h-full overflow-y-auto overflow-x-hidden flex flex-col">
 
-            <!-- Judul Brush + Ilustrasi Cincin di atas "T" & Pita di huruf "G" -->
-            <div class="relative w-full max-w-[350px] pt-3 select-none">
-                <!-- Cincin Berlian dengan Kilau di atas huruf T -->
-                <svg class="w-12 h-12 text-crimsonInk absolute -top-2 left-2 sm:left-4 -rotate-12 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 10 L15 16 M22 7 L21 14 M8 18 L14 19" />
-                    <path d="M26 22 L34 14 L44 14 L49 22 L36 35 Z" />
-                    <path d="M31 22 L36 16 L41 22" />
-                    <circle cx="36" cy="44" r="13" />
-                </svg>
+            <!-- ================================================================= -->
+            <!-- BAGIAN 1 (Index 0): COVER UNDANGAN                                -->
+            <!-- ================================================================= -->
+            <section id="slide-0" data-slide-index="0" class="slide-panel slide-active min-h-full flex flex-col items-center justify-between px-5 pt-7 pb-14 sm:pb-12 text-center">
 
-                <!-- Pita Halus terikat pada huruf G di GETTING -->
-                <svg class="w-12 h-12 text-crimsonInk/85 absolute top-14 right-1 sm:right-3 rotate-6 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M32 30 C24 20, 12 22, 14 31 C16 39, 27 35, 32 30 Z" />
-                    <path d="M32 30 C40 20, 52 22, 50 31 C48 39, 37 35, 32 30 Z" />
-                    <circle cx="32" cy="31" r="2.8" />
-                    <path d="M30 34 C27 42, 22 48, 19 52 M34 34 C37 42, 41 48, 44 52" />
-                </svg>
-
-                <h1 class="brush-title text-[35px] sm:text-[43px] uppercase drop-shadow-[0_1px_0_rgba(143,29,24,0.14)]">
-                    THESE KIDS<br>ARE GETTING<br>MARRIED
-                </h1>
-            </div>
-
-            <!-- Ilustrasi Mempelai Memegang 2 Bingkai Foto Polaroid di Wajah -->
-            <div class="relative w-full max-w-[270px] flex flex-col items-center my-0.5">
-                <!-- Garis Pancaran Kilau di Atas 2 Polaroid -->
-                <svg class="w-32 h-5 text-crimsonInk mb-0.5 select-none pointer-events-none" viewBox="0 0 140 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <line x1="22" y1="18" x2="14" y2="12" />
-                    <line x1="42" y1="13" x2="36" y2="5" />
-                    <line x1="66" y1="11" x2="66" y2="3" />
-                    <line x1="90" y1="12" x2="96" y2="4" />
-                    <line x1="112" y1="17" x2="122" y2="11" />
-                </svg>
-
-                <!-- Kilau Bintang 4-Sudut di Sekitar Ilustrasi -->
-                <svg class="w-5 h-5 text-crimsonInk absolute left-1 top-10 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
-                </svg>
-                <svg class="w-3.5 h-3.5 text-crimsonInk absolute left-0 top-16 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
-                </svg>
-                <svg class="w-5 h-5 text-crimsonInk absolute left-3 bottom-6 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
-                </svg>
-                <svg class="w-4 h-4 text-crimsonInk absolute right-2 top-24 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                    <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
-                </svg>
-                <svg class="w-3.5 h-3.5 text-crimsonInk absolute right-0 top-28 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
-                </svg>
-
-                <!-- 2 Bingkai Polaroid yang Dipegang (Tangan Kiri & Kanan Memegang Sisi Luar Polaroid) -->
-                <div class="relative z-10 flex items-center justify-center gap-1.5 w-full -mb-2">
-                    <!-- Tangan Kiri Pria Memegang Polaroid -->
-                    <svg class="w-5 h-16 text-crimsonInk shrink-0 -mr-1 select-none pointer-events-none" viewBox="0 0 24 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 14 C12 16, 10 22, 13 28 L13 58 C13 64, 17 68, 22 68" />
-                        <path d="M18 20 H13 M18 25 H13 M18 30 H14" />
+                <!-- Judul Brush + Ilustrasi Cincin di atas "T" & Pita di huruf "G" -->
+                <div class="relative w-full max-w-[350px] pt-3 select-none">
+                    <!-- Cincin Berlian dengan Kilau di atas huruf T -->
+                    <svg class="w-12 h-12 text-crimsonInk absolute -top-2 left-2 sm:left-4 -rotate-12 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10 L15 16 M22 7 L21 14 M8 18 L14 19" />
+                        <path d="M26 22 L34 14 L44 14 L49 22 L36 35 Z" />
+                        <path d="M31 22 L36 16 L41 22" />
+                        <circle cx="36" cy="44" r="13" />
                     </svg>
 
-                    <!-- Polaroid Kiri (Dharul) -->
-                    <div class="w-20 sm:w-[88px] bg-white p-1 pb-2.5 rounded-[2px] shadow-md border border-crimsonInk/35 -rotate-1">
-                        <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
-                            <img id="imgPolaroidLeft" src="gambarnew.jpeg" alt="Foto Polaroid Dharul" class="w-full h-full object-cover">
-                            <div id="placeholderPolaroidLeft" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
-                                <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <circle cx="18" cy="13" r="6" />
-                                    <path d="M7 31 C8 23, 28 23, 29 31" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Polaroid Kanan (Giovanny) -->
-                    <div class="w-20 sm:w-[88px] bg-white p-1 pb-2.5 rounded-[2px] shadow-md border border-crimsonInk/35 rotate-1">
-                        <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
-                            <img id="imgPolaroidRight" src="gambarbaru.jpeg" alt="Foto Polaroid Giovanny" class="w-full h-full object-cover">
-                            <div id="placeholderPolaroidRight" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
-                                <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <circle cx="18" cy="13" r="6" />
-                                    <path d="M8 31 C9 23, 27 23, 28 31" />
-                                    <path d="M12 11 C12 6, 24 6, 24 11" />
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tangan Kanan Wanita Memegang Polaroid -->
-                    <svg class="w-5 h-16 text-crimsonInk shrink-0 -ml-1 select-none pointer-events-none" viewBox="0 0 24 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 14 C12 16, 14 22, 11 28 L11 58 C11 64, 7 68, 2 68" />
-                        <path d="M6 20 H11 M6 25 H11 M6 30 H10" />
+                    <!-- Pita Halus terikat pada huruf G di GETTING -->
+                    <svg class="w-12 h-12 text-crimsonInk/85 absolute top-14 right-1 sm:right-3 rotate-6 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 30 C24 20, 12 22, 14 31 C16 39, 27 35, 32 30 Z" />
+                        <path d="M32 30 C40 20, 52 22, 50 31 C48 39, 37 35, 32 30 Z" />
+                        <circle cx="32" cy="31" r="2.8" />
+                        <path d="M30 34 C27 42, 22 48, 19 52 M34 34 C37 42, 41 48, 44 52" />
                     </svg>
+
+                    <h1 class="brush-title text-[35px] sm:text-[43px] uppercase drop-shadow-[0_1px_0_rgba(143,29,24,0.14)]">
+                        THESE KIDS<br>ARE GETTING<br>MARRIED
+                    </h1>
                 </div>
 
-                <!-- Ilustrasi Badan & Kaki Mempelai Pria (Jas Marun + Sneakers Bertali) & Wanita (Gaun Mengembang + Ankle-Strap Heels) -->
-                <svg class="w-60 h-32 text-crimsonInk select-none pointer-events-none" viewBox="0 0 260 138" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- ================= PRIA (KIRI) ================= -->
-                    <!-- Lengan kiri & kanan pria -->
-                    <path d="M40 4 L40 38 C40 46, 46 50, 52 50" fill="#8F1D18" />
-                    <path d="M116 4 L116 32 C116 42, 110 46, 104 46" fill="#8F1D18" />
-                    <!-- Jas & Celana Marun Solid -->
-                    <path d="M48 6 L108 6 L106 54 L108 98 L94 98 L84 58 L74 58 L66 98 L52 98 L50 52 Z" fill="#8F1D18" />
-                    <!-- Kerah kemeja putih & dasi kupu-kupu di dada -->
-                    <path d="M69 6 L78 24 L87 6 Z" fill="#F7F3EE" stroke="#F7F3EE" stroke-width="1" />
-                    <path d="M74 10 L82 14 L82 8 L74 14 Z" fill="#8F1D18" stroke="none" />
-                    <!-- Lipatan putih pada jas & celana -->
-                    <path d="M68 6 L74 26 M88 6 L82 26 M62 48 Q79 52 96 48 M61 72 L60 88 M97 72 L98 88" stroke="#F7F3EE" stroke-width="1.4" />
-                    <!-- Pergelangan kaki pria -->
-                    <path d="M55 98 L54 107 M63 98 L63 107" />
-                    <path d="M97 98 L97 107 M105 98 L106 107" />
-                    <!-- Sepatu Sneakers Kiri Pria -->
-                    <path d="M48 108 C46 114, 42 120, 42 126 C42 130, 58 131, 63 126 C66 122, 65 113, 63 108 Z" fill="#F7F3EE" />
-                    <path d="M42 124 Q52 128 63 124 M50 113 L56 115 M49 117 L56 119 M48 121 L55 122" stroke-width="1.5" />
-                    <!-- Sepatu Sneakers Kanan Pria -->
-                    <path d="M97 108 C95 113, 94 122, 97 126 C102 131, 118 130, 118 126 C118 120, 114 114, 112 108 Z" fill="#F7F3EE" />
-                    <path d="M97 124 Q108 128 118 124 M104 113 L110 115 M104 117 L111 119 M105 121 L112 122" stroke-width="1.5" />
+                <!-- Ilustrasi Mempelai Memegang 2 Bingkai Foto Polaroid di Wajah -->
+                <div class="relative w-full max-w-[270px] flex flex-col items-center my-0.5">
+                    <!-- Garis Pancaran Kilau di Atas 2 Polaroid -->
+                    <svg class="w-32 h-5 text-crimsonInk mb-0.5 select-none pointer-events-none" viewBox="0 0 140 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="22" y1="18" x2="14" y2="12" />
+                        <line x1="42" y1="13" x2="36" y2="5" />
+                        <line x1="66" y1="11" x2="66" y2="3" />
+                        <line x1="90" y1="12" x2="96" y2="4" />
+                        <line x1="112" y1="17" x2="122" y2="11" />
+                    </svg>
 
-                    <!-- ================= WANITA (KANAN) ================= -->
-                    <!-- Lengan kiri & kanan wanita -->
-                    <path d="M132 6 L132 32 C132 38, 137 42, 143 40" />
-                    <path d="M210 6 L210 34 C210 42, 204 46, 196 44" />
-                    <!-- Bodice / Atasan Gaun & Pita Pinggang -->
-                    <path d="M142 6 L196 6 L192 28 L146 28 Z" fill="#F7F3EE" />
-                    <path d="M146 26 Q169 30 192 26" />
-                    <!-- Rok Gaun Pengantin Panjang Berlipit -->
-                    <path d="M146 28 C126 52, 116 84, 114 114 C122 117, 130 114, 138 116 C148 118, 160 116, 170 117 C182 118, 194 115, 206 117 C216 119, 224 115, 228 112 C222 82, 210 52, 192 28 Z" fill="#F7F3EE" />
-                    <!-- Garis lipatan kain gaun -->
-                    <path d="M155 30 C142 60, 134 88, 132 114" stroke-width="1.5" />
-                    <path d="M168 30 C166 62, 164 88, 164 115" stroke-width="1.5" />
-                    <path d="M180 30 C188 60, 194 88, 198 115" stroke-width="1.5" />
-                    <path d="M188 30 C202 58, 212 85, 216 113" stroke-width="1.5" />
-                    <!-- Kaki & Sepatu Heels Wanita (Ankle Strap) -->
-                    <!-- Kaki Kiri -->
-                    <path d="M156 116 L156 128 M164 116 L164 128" />
-                    <path d="M154 121 H165 M154 125 H165" stroke-width="1.6" />
-                    <path d="M153 128 C151 132, 153 135, 160 135 C166 135, 167 132, 165 128 Z" fill="#F7F3EE" />
-                    <!-- Kaki Kanan -->
-                    <path d="M174 116 L174 128 M182 116 L182 128" />
-                    <path d="M173 121 H184 M173 125 H184" stroke-width="1.6" />
-                    <path d="M173 128 C171 132, 172 135, 178 135 C185 135, 187 132, 185 128 Z" fill="#F7F3EE" />
-                </svg>
-            </div>
+                    <!-- Kilau Bintang 4-Sudut di Sekitar Ilustrasi -->
+                    <svg class="w-5 h-5 text-crimsonInk absolute left-1 top-10 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
+                    </svg>
+                    <svg class="w-3.5 h-3.5 text-crimsonInk absolute left-0 top-16 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
+                    </svg>
+                    <svg class="w-5 h-5 text-crimsonInk absolute left-3 bottom-6 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
+                    </svg>
+                    <svg class="w-4 h-4 text-crimsonInk absolute right-2 top-24 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
+                    </svg>
+                    <svg class="w-3.5 h-3.5 text-crimsonInk absolute right-0 top-28 select-none pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z" />
+                    </svg>
 
-            <!-- Nama Mempelai (Responsif penuh tanpa terpotong), Tanggal & Tombol Open Invitation -->
-            <div class="flex flex-col items-center w-full px-2">
-                <p class="couple-name-fit text-inkBody text-center">
-                    Dharul &amp; Giovanny
-                </p>
-                <p class="hand-text font-bold text-xl sm:text-2xl text-inkBody tracking-wider mt-0.5 mb-2">
-                    02.01.27
-                </p>
+                    <!-- Baris 2 Bingkai Polaroid + Tangan Memegang di Kiri & Kanan -->
+                    <div class="relative z-10 flex items-center justify-center gap-1.5 -mb-1.5">
+                        <!-- Tangan Kiri Pria Memegang Polaroid -->
+                        <svg class="w-5 h-16 text-crimsonInk shrink-0 -mr-1 select-none pointer-events-none" viewBox="0 0 24 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 14 C12 16, 10 22, 13 28 L13 58 C13 64, 17 68, 22 68" />
+                            <path d="M18 20 H13 M18 25 H13 M18 30 H14" />
+                        </svg>
 
-                <!-- Nama Tamu Undangan Otomatis dari Parameter URL (?to=Nama+Tamu) -->
-                <div class="mb-2.5 px-4 py-1.5 rounded-xl bg-paperWarm/90 border border-crimsonInk/25 max-w-[310px] w-full shadow-xs">
-                    <p class="font-sans text-[10px] sm:text-[11px] text-inkMuted leading-tight">
-                        Kepada Yth. Bapak/Ibu/Saudara/i:
-                    </p>
-                    <p id="guestCoverName" class="hand-text font-bold text-base sm:text-lg text-crimsonInk leading-snug mt-0.5 break-words">
-                        Tamu Undangan
-                    </p>
-                </div>
+                        <!-- Polaroid Kiri (Dharul) -->
+                        <div class="w-20 sm:w-[88px] bg-white p-1 pb-2.5 rounded-[2px] shadow-md border border-crimsonInk/35 -rotate-1">
+                            <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
+                                <img id="imgPolaroidLeft" src="gambarnew.jpeg" alt="Foto Polaroid Dharul" class="w-full h-full object-cover">
+                                <div id="placeholderPolaroidLeft" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
+                                    <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="18" cy="13" r="6" />
+                                        <path d="M7 31 C8 23, 28 23, 29 31" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Tombol Pill Merah Marun: Langsung Menyalakan Musik & Masuk ke Slide 2 -->
-                <button type="button" id="btnOpenInvitation" onclick="openInvitation()" class="btn-maroon-pulse inline-flex items-center justify-center px-8 py-2.5 rounded-xl bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-xl sm:text-2xl tracking-wide cursor-pointer transition active:scale-95">
-                    Open Invitation
-                </button>
+                        <!-- Polaroid Kanan (Giovanny) -->
+                        <div class="w-20 sm:w-[88px] bg-white p-1 pb-2.5 rounded-[2px] shadow-md border border-crimsonInk/35 rotate-1">
+                            <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
+                                <img id="imgPolaroidRight" src="gambarbaru.jpeg" alt="Foto Polaroid Giovanny" class="w-full h-full object-cover">
+                                <div id="placeholderPolaroidRight" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
+                                    <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="18" cy="13" r="6" />
+                                        <path d="M8 31 C9 23, 27 23, 28 31" />
+                                        <path d="M12 11 C12 6, 24 6, 24 11" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Pita Kecil Menggantung di Bawah Tombol -->
-                <svg class="w-11 h-11 text-crimsonInk/85 mt-2 select-none pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M32 22 C24 14, 15 16, 17 24 C19 30, 28 27, 32 22 Z" />
-                    <path d="M32 22 C40 14, 49 16, 47 24 C45 30, 36 27, 32 22 Z" />
-                    <circle cx="32" cy="23" r="2.5" />
-                    <path d="M30 26 C27 36, 23 45, 20 52 M34 26 C37 36, 41 45, 44 52" />
-                </svg>
-            </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- AREA KONTEN SLIDE 2 - SLIDE 8                                         -->
-        <!-- ===================================================================== -->
-        <div id="slidesWrapper" class="relative z-20 w-full h-full flex flex-col justify-between opacity-0 scale-[0.985] pointer-events-none">
-
-            <!-- Viewport 7 Slide Isi (Index 1..7 = Slide 2..8) -->
-            <div id="slideTouchArea" class="relative flex-1 w-full overflow-hidden px-4 pt-4 pb-2 flex items-center justify-center">
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 2 (Index 1): SAVE THE DATE! & QS. AR-RUM: 21          -->
-                <!-- =========================================================== -->
-                <article id="slide-1" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-2">
-                    <div>
-                        <h2 class="brush-title text-4xl sm:text-[42px] uppercase">
-                            <span class="block line-reveal" style="--line-delay: 0.12s;">SAVE</span>
-                            <span class="block line-reveal" style="--line-delay: 0.32s;">THE</span>
-                            <span class="block line-reveal" style="--line-delay: 0.52s;">DATE!</span>
-                        </h2>
-                    </div>
-
-                    <!-- Ilustrasi Dua Tangan Janji Kelingking dengan Benang Merah Hati -->
-                    <div class="stagger-item stagger-2 w-full max-w-[290px] my-1.5 select-none pointer-events-none">
-                        <svg class="w-full h-24 sm:h-28 text-crimsonInk" viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Tangan Kiri -->
-                            <path d="M12 68 C32 62, 48 54, 62 46" />
-                            <path d="M62 46 C72 40, 82 32, 86 24 C89 19, 95 22, 92 29 L82 48" />
-                            <path d="M68 54 L96 42 C101 40, 103 46, 98 50 L74 62" />
-                            <path d="M72 62 L94 55 C99 54, 100 60, 95 63 L74 70" />
-                            <path d="M65 70 L86 67 C91 67, 91 73, 86 74 L52 82 C36 86, 22 94, 12 102" />
-                            <!-- Benang merah ke tengah membentuk hati -->
-                            <path d="M89 25 C118 42, 138 66, 160 66 C182 66, 202 42, 231 25" stroke-width="2" />
-                            <path d="M160 66 C153 58, 144 61, 147 69 C150 75, 160 80, 160 80 C160 80, 170 75, 173 69 C176 61, 167 58, 160 66 Z" fill="#8F1D18" fill-opacity="0.16" />
-                            <!-- Tangan Kanan -->
-                            <path d="M308 68 C288 62, 272 54, 258 46" />
-                            <path d="M258 46 C248 40, 238 32, 234 24 C231 19, 225 22, 228 29 L238 48" />
-                            <path d="M252 54 L224 42 C219 40, 217 46, 222 50 L246 62" />
-                            <path d="M248 62 L226 55 C221 54, 220 60, 225 63 L246 70" />
-                            <path d="M255 70 L234 67 C229 67, 229 73, 234 74 L268 82 C284 86, 298 94, 308 102" />
+                        <!-- Tangan Kanan Wanita Memegang Polaroid -->
+                        <svg class="w-5 h-16 text-crimsonInk shrink-0 -ml-1 select-none pointer-events-none" viewBox="0 0 24 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 14 C12 16, 14 22, 11 28 L11 58 C11 64, 7 68, 2 68" />
+                            <path d="M6 20 H11 M6 25 H11 M6 30 H10" />
                         </svg>
                     </div>
 
-                    <p class="line-reveal couple-name-fit text-crimsonInk mb-2.5 px-2" style="--line-delay: 0.72s;">
+                    <!-- Ilustrasi Badan & Kaki Mempelai Pria (Jas Marun + Sneakers Bertali) & Wanita (Gaun Mengembang + Ankle-Strap Heels) -->
+                    <svg class="w-60 h-32 text-crimsonInk select-none pointer-events-none" viewBox="0 0 260 138" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- ================= PRIA (KIRI) ================= -->
+                        <path d="M40 4 L40 38 C40 46, 46 50, 52 50" fill="#8F1D18" />
+                        <path d="M116 4 L116 32 C116 42, 110 46, 104 46" fill="#8F1D18" />
+                        <path d="M48 6 L108 6 L106 54 L108 98 L94 98 L84 58 L74 58 L66 98 L52 98 L50 52 Z" fill="#8F1D18" />
+                        <path d="M69 6 L78 24 L87 6 Z" fill="#F7F3EE" stroke="#F7F3EE" stroke-width="1" />
+                        <path d="M74 10 L82 14 L82 8 L74 14 Z" fill="#8F1D18" stroke="none" />
+                        <path d="M68 6 L74 26 M88 6 L82 26 M62 48 Q79 52 96 48 M61 72 L60 88 M97 72 L98 88" stroke="#F7F3EE" stroke-width="1.4" />
+                        <path d="M55 98 L54 107 M63 98 L63 107" />
+                        <path d="M97 98 L97 107 M105 98 L106 107" />
+                        <!-- Sepatu Sneakers Kiri Pria -->
+                        <path d="M48 108 C46 114, 42 120, 42 126 C42 130, 58 131, 63 126 C66 122, 65 113, 63 108 Z" fill="#F7F3EE" />
+                        <path d="M42 124 Q52 128 63 124 M50 113 L56 115 M49 117 L56 119 M48 121 L55 122" stroke-width="1.5" />
+                        <!-- Sepatu Sneakers Kanan Pria -->
+                        <path d="M97 108 C95 113, 94 122, 97 126 C102 131, 118 130, 118 126 C118 120, 114 114, 112 108 Z" fill="#F7F3EE" />
+                        <path d="M97 124 Q108 128 118 124 M104 113 L110 115 M104 117 L111 119 M105 121 L112 122" stroke-width="1.5" />
+
+                        <!-- ================= WANITA (KANAN) ================= -->
+                        <path d="M132 6 L132 32 C132 38, 137 42, 143 40" />
+                        <path d="M210 6 L210 34 C210 42, 204 46, 196 44" />
+                        <path d="M142 6 L196 6 L192 28 L146 28 Z" fill="#F7F3EE" />
+                        <path d="M146 26 Q169 30 192 26" />
+                        <path d="M146 28 C126 52, 116 84, 114 114 C122 117, 130 114, 138 116 C148 118, 160 116, 170 117 C182 118, 194 115, 206 117 C216 119, 224 115, 228 112 C222 82, 210 52, 192 28 Z" fill="#F7F3EE" />
+                        <path d="M155 30 C142 60, 134 88, 132 114" stroke-width="1.5" />
+                        <path d="M168 30 C166 62, 164 88, 164 115" stroke-width="1.5" />
+                        <path d="M180 30 C188 60, 194 88, 198 115" stroke-width="1.5" />
+                        <path d="M188 30 C202 58, 212 85, 216 113" stroke-width="1.5" />
+                        <!-- Kaki & Sepatu Heels Wanita -->
+                        <path d="M156 116 L156 128 M164 116 L164 128" />
+                        <path d="M154 121 H165 M154 125 H165" stroke-width="1.6" />
+                        <path d="M153 128 C151 132, 153 135, 160 135 C166 135, 167 132, 165 128 Z" fill="#F7F3EE" />
+                        <path d="M174 116 L174 128 M182 116 L182 128" />
+                        <path d="M173 121 H184 M173 125 H184" stroke-width="1.6" />
+                        <path d="M173 128 C171 132, 172 135, 178 135 C185 135, 187 132, 185 128 Z" fill="#F7F3EE" />
+                    </svg>
+                </div>
+
+                <!-- Nama Mempelai, Nama Tamu Otomatis (?to=...) & Tombol Open Invitation -->
+                <div class="flex flex-col items-center w-full px-2">
+                    <p class="couple-name-fit text-inkBody text-center">
                         Dharul &amp; Giovanny
                     </p>
+                    <p class="hand-text font-bold text-xl sm:text-2xl text-inkBody tracking-wider mt-0.5 mb-2">
+                        02.01.27
+                    </p>
 
-                    <!-- Kutipan Lengkap QS. Ar-Rum: 21 -->
-                    <div class="stagger-item stagger-4 bg-paperWarm/85 border border-crimsonInk/20 rounded-2xl p-3.5 sm:p-4 shadow-sm max-w-[350px]">
-                        <p class="hand-text text-xs sm:text-[14px] text-inkBody leading-relaxed">
-                            <span class="block line-reveal" style="--line-delay: 0.92s;">“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri</span>
-                            <span class="block line-reveal" style="--line-delay: 1.18s;">agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta dan kasih sayang.</span>
-                            <span class="block line-reveal" style="--line-delay: 1.44s;">Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</span>
+                    <!-- Nama Tamu Undangan Otomatis dari Parameter URL (?to=Nama+Tamu) -->
+                    <div class="mb-2.5 px-4 py-1.5 rounded-xl bg-paperWarm/90 border border-crimsonInk/25 max-w-[310px] w-full shadow-xs">
+                        <p class="font-sans text-[10px] sm:text-[11px] text-inkMuted leading-tight">
+                            Kepada Yth. Bapak/Ibu/Saudara/i:
                         </p>
-                        <p class="line-reveal hand-text font-bold text-xs sm:text-sm text-crimsonInk mt-2" style="--line-delay: 1.68s;">
-                            — QS. Ar-Rum: 21
-                        </p>
-                    </div>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 3 (Index 2): BISMILLAH & BRIDE & GROOM               -->
-                <!-- =========================================================== -->
-                <article id="slide-2" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-1.5">
-                    <!-- Kaligrafi Bismillah & Salam -->
-                    <div class="mb-1">
-                        <p dir="rtl" lang="ar" class="line-reveal font-arabic text-xl sm:text-2xl text-crimsonInk leading-tight" style="--line-delay: 0.12s;">
-                            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
-                        </p>
-                        <p class="line-reveal hand-text font-bold text-xs sm:text-sm text-inkBody mt-0.5" style="--line-delay: 0.34s;">
-                            Assalamu'alaikum Warahmatullahi Wabarakatuh
-                        </p>
-                        <p class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug max-w-[335px] mx-auto mt-1" style="--line-delay: 0.56s;">
-                            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami...
+                        <p id="guestCoverName" class="hand-text font-bold text-base sm:text-lg text-crimsonInk leading-snug mt-0.5 break-words">
+                            Tamu Undangan
                         </p>
                     </div>
 
-                    <h2 class="line-reveal brush-title text-2xl sm:text-3xl my-1" style="--line-delay: 0.78s;">
-                        Bride &amp; Groom
+                    <!-- Tombol Pill Merah Marun: Langsung Menyalakan Musik & Menggulir ke Bagian 2 -->
+                    <button type="button" id="btnOpenInvitation" onclick="openInvitation()" class="btn-maroon-pulse inline-flex items-center justify-center px-8 py-2.5 rounded-xl bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-xl sm:text-2xl tracking-wide cursor-pointer transition active:scale-95">
+                        Open Invitation
+                    </button>
+
+                    <!-- Pita Kecil Menggantung di Bawah Tombol -->
+                    <svg class="w-11 h-11 text-crimsonInk/85 mt-2 select-none pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 22 C24 14, 15 16, 17 24 C19 30, 28 27, 32 22 Z" />
+                        <path d="M32 22 C40 14, 49 16, 47 24 C45 30, 36 27, 32 22 Z" />
+                        <circle cx="32" cy="23" r="2.5" />
+                        <path d="M30 26 C27 36, 23 45, 20 52 M34 26 C37 36, 41 45, 44 52" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 2 (Index 1): SAVE THE DATE! & QS. AR-RUM: 21               -->
+            <!-- ================================================================= -->
+            <article id="slide-1" data-slide-index="1" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
+                <div>
+                    <h2 class="brush-title text-4xl sm:text-[42px] uppercase">
+                        <span class="block line-reveal" style="--line-delay: 0.12s;">SAVE</span>
+                        <span class="block line-reveal" style="--line-delay: 0.32s;">THE</span>
+                        <span class="block line-reveal" style="--line-delay: 0.52s;">DATE!</span>
                     </h2>
+                </div>
 
-                    <!-- Baris Atas: Oval Foto Kiri + Dharul Kanan -->
-                    <div class="stagger-item stagger-2 w-full max-w-[350px] flex items-center gap-3 my-1 px-1">
-                        <div class="relative shrink-0 pt-2">
-                            <!-- Pita kecil di puncak bingkai oval -->
-                            <svg class="w-8 h-6 text-crimsonInk absolute -top-1 left-1/2 -translate-x-1/2 z-10 pointer-events-none" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
-                                <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
-                            </svg>
-                            <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
-                                <img id="imgGroomFrame" src="arul.jpg" alt="Foto Dharul" class="w-full h-full object-cover">
-                                <div id="placeholderGroomFrame" class="hidden flex-col items-center text-crimsonInk/75 p-1">
-                                    <i class="fa-solid fa-camera text-sm"></i>
-                                </div>
+                <!-- Ilustrasi Dua Tangan Janji Kelingking dengan Benang Merah Hati -->
+                <div class="stagger-item stagger-2 w-full max-w-[290px] my-1.5 select-none pointer-events-none">
+                    <svg class="w-full h-24 sm:h-28 text-crimsonInk" viewBox="0 0 320 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Tangan Kiri -->
+                        <path d="M12 68 C32 62, 48 54, 62 46" />
+                        <path d="M62 46 C72 40, 82 32, 86 24 C89 19, 95 22, 92 29 L82 48" />
+                        <path d="M68 54 L96 42 C101 40, 103 46, 98 50 L74 62" />
+                        <path d="M72 62 L94 55 C99 54, 100 60, 95 63 L74 70" />
+                        <path d="M65 70 L86 67 C91 67, 91 73, 86 74 L52 82 C36 86, 22 94, 12 102" />
+                        <!-- Benang merah ke tengah membentuk hati -->
+                        <path d="M89 25 C118 42, 138 66, 160 66 C182 66, 202 42, 231 25" stroke-width="2" />
+                        <path d="M160 66 C153 58, 144 61, 147 69 C150 75, 160 80, 160 80 C160 80, 170 75, 173 69 C176 61, 167 58, 160 66 Z" fill="#8F1D18" fill-opacity="0.16" />
+                        <!-- Tangan Kanan -->
+                        <path d="M308 68 C288 62, 272 54, 258 46" />
+                        <path d="M258 46 C248 40, 238 32, 234 24 C231 19, 225 22, 228 29 L238 48" />
+                        <path d="M252 54 L224 42 C219 40, 217 46, 222 50 L246 62" />
+                        <path d="M248 62 L226 55 C221 54, 220 60, 225 63 L246 70" />
+                        <path d="M255 70 L234 67 C229 67, 229 73, 234 74 L268 82 C284 86, 298 94, 308 102" />
+                    </svg>
+                </div>
+
+                <p class="line-reveal couple-name-fit text-crimsonInk mb-2.5 px-2" style="--line-delay: 0.72s;">
+                    Dharul &amp; Giovanny
+                </p>
+
+                <!-- Kutipan Lengkap QS. Ar-Rum: 21 -->
+                <div class="stagger-item stagger-4 bg-paperWarm/85 border border-crimsonInk/20 rounded-2xl p-3.5 sm:p-4 shadow-sm max-w-[350px]">
+                    <p class="hand-text text-xs sm:text-[14px] text-inkBody leading-relaxed">
+                        <span class="block line-reveal" style="--line-delay: 0.92s;">“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri</span>
+                        <span class="block line-reveal" style="--line-delay: 1.18s;">agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa cinta dan kasih sayang.</span>
+                        <span class="block line-reveal" style="--line-delay: 1.44s;">Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</span>
+                    </p>
+                    <p class="line-reveal hand-text font-bold text-xs sm:text-sm text-crimsonInk mt-2" style="--line-delay: 1.68s;">
+                        — QS. Ar-Rum: 21
+                    </p>
+                </div>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 3 (Index 2): BISMILLAH & BRIDE & GROOM                     -->
+            <!-- ================================================================= -->
+            <article id="slide-2" data-slide-index="2" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
+                <!-- Kaligrafi Bismillah & Salam -->
+                <div class="mb-1">
+                    <p dir="rtl" lang="ar" class="line-reveal font-arabic text-xl sm:text-2xl text-crimsonInk leading-tight" style="--line-delay: 0.12s;">
+                        بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </p>
+                    <p class="line-reveal hand-text font-bold text-xs sm:text-sm text-inkBody mt-0.5" style="--line-delay: 0.34s;">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh
+                    </p>
+                    <p class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug max-w-[335px] mx-auto mt-1" style="--line-delay: 0.56s;">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami...
+                    </p>
+                </div>
+
+                <h2 class="line-reveal brush-title text-2xl sm:text-3xl my-1" style="--line-delay: 0.78s;">
+                    Bride &amp; Groom
+                </h2>
+
+                <!-- Baris Atas: Oval Foto Kiri + Dharul Kanan -->
+                <div class="stagger-item stagger-2 w-full max-w-[350px] flex items-center gap-3 my-1 px-1">
+                    <div class="relative shrink-0 pt-2">
+                        <!-- Pita kecil di puncak bingkai oval -->
+                        <svg class="w-8 h-6 text-crimsonInk absolute -top-1 left-1/2 -translate-x-1/2 z-10 pointer-events-none" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
+                            <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
+                        </svg>
+                        <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
+                            <img id="imgGroomFrame" src="arul.jpg" alt="Foto Dharul" class="w-full h-full object-cover">
+                            <div id="placeholderGroomFrame" class="hidden flex-col items-center text-crimsonInk/75 p-1">
+                                <i class="fa-solid fa-camera text-sm"></i>
                             </div>
-                        </div>
-
-                        <div class="flex-1 min-w-0 text-left">
-                            <p id="groomDisplayName" class="line-reveal single-name-fit text-crimsonInk" style="--line-delay: 0.98s;">Dharul</p>
-                            <p id="groomParentsText" class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug mt-0.5" style="--line-delay: 1.18s;">
-                                Putra dari<br>Bapak Suryanto Lasimpala &amp; Ibu Masfa Wina
-                            </p>
                         </div>
                     </div>
 
-                    <!-- Tanda & di Tengah -->
-                    <div class="line-reveal brush-title text-lg leading-none my-0.5" style="--line-delay: 1.34s;">&amp;</div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <p id="groomDisplayName" class="line-reveal single-name-fit text-crimsonInk" style="--line-delay: 0.98s;">Dharul</p>
+                        <p id="groomParentsText" class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug mt-0.5" style="--line-delay: 1.18s;">
+                            Putra dari<br>Bapak Suryanto Lasimpala &amp; Ibu Masfa Wina
+                        </p>
+                    </div>
+                </div>
 
-                    <!-- Baris Bawah: Giovanny Kiri + Oval Foto Kanan -->
-                    <div class="stagger-item stagger-3 w-full max-w-[350px] flex items-center gap-3 my-1 px-1">
-                        <div class="flex-1 min-w-0 text-right">
-                            <p id="brideDisplayName" class="line-reveal single-name-fit text-crimsonInk" style="--line-delay: 1.48s;">Giovanny</p>
-                            <p id="brideParentsText" class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug mt-0.5" style="--line-delay: 1.68s;">
-                                Putri dari<br>Bapak Bahtiar N. Ali(Alm) &amp; Ibu Satmawati Arsyad
-                            </p>
-                        </div>
+                <!-- Tanda & di Tengah -->
+                <div class="line-reveal brush-title text-lg leading-none my-0.5" style="--line-delay: 1.34s;">&amp;</div>
 
-                        <div class="relative shrink-0 pt-2">
-                            <!-- Pita kecil di puncak bingkai oval -->
-                            <svg class="w-8 h-6 text-crimsonInk absolute -top-1 left-1/2 -translate-x-1/2 z-10 pointer-events-none" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
-                                <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
-                            </svg>
-                            <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
-                                <img id="imgBrideFrame" src="vani.jpg" alt="Foto Giovanny" class="w-full h-full object-cover">
-                                <div id="placeholderBrideFrame" class="hidden flex-col items-center text-crimsonInk/75 p-1">
-                                    <i class="fa-solid fa-camera text-sm"></i>
-                                </div>
+                <!-- Baris Bawah: Giovanny Kiri + Oval Foto Kanan -->
+                <div class="stagger-item stagger-3 w-full max-w-[350px] flex items-center gap-3 my-1 px-1">
+                    <div class="flex-1 min-w-0 text-right">
+                        <p id="brideDisplayName" class="line-reveal single-name-fit text-crimsonInk" style="--line-delay: 1.48s;">Giovanny</p>
+                        <p id="brideParentsText" class="line-reveal hand-text text-[11px] sm:text-xs text-inkMuted leading-snug mt-0.5" style="--line-delay: 1.68s;">
+                            Putri dari<br>Bapak Bahtiar N. Ali(Alm) &amp; Ibu Satmawati Arsyad
+                        </p>
+                    </div>
+
+                    <div class="relative shrink-0 pt-2">
+                        <!-- Pita kecil di puncak bingkai oval -->
+                        <svg class="w-8 h-6 text-crimsonInk absolute -top-1 left-1/2 -translate-x-1/2 z-10 pointer-events-none" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M20 12 C13 5, 6 7, 8 13 C10 18, 17 15, 20 12 Z" />
+                            <path d="M20 12 C27 5, 34 7, 32 13 C30 18, 23 15, 20 12 Z" />
+                        </svg>
+                        <div class="relative w-20 h-24 sm:w-24 sm:h-28 scallop-oval bg-paperWarm overflow-hidden flex items-center justify-center">
+                            <img id="imgBrideFrame" src="vani.jpg" alt="Foto Giovanny" class="w-full h-full object-cover">
+                            <div id="placeholderBrideFrame" class="hidden flex-col items-center text-crimsonInk/75 p-1">
+                                <i class="fa-solid fa-camera text-sm"></i>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Turut Mengundang -->
-                    <div class="line-reveal mt-1.5 bg-paperWarm border border-crimsonInk/25 rounded-xl px-4 py-1" style="--line-delay: 1.88s;">
-                        <p class="hand-text font-bold text-xs sm:text-sm text-crimsonInk">
+                <!-- Turut Mengundang -->
+                <div class="line-reveal mt-1.5 bg-paperWarm border border-crimsonInk/25 rounded-xl px-4 py-1" style="--line-delay: 1.88s;">
+                    <p class="hand-text font-bold text-xs sm:text-sm text-crimsonInk">
+                        Turut Mengundang: Bapak &amp; Ibu
+                    </p>
+                </div>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 4 (Index 3): SAVE THE DATE CALENDAR & EVENT DETAILS        -->
+            <!-- ================================================================= -->
+            <article id="slide-3" data-slide-index="3" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
+                <!-- Top-left Tangan Bergandengan + Top-right SAVE THE DATE! -->
+                <div class="stagger-item stagger-1 flex items-center justify-center gap-3 mb-1.5">
+                    <svg class="w-14 h-12 text-crimsonInk shrink-0 select-none" viewBox="0 0 70 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 18 C18 22, 26 28, 34 34" />
+                        <path d="M64 18 C52 22, 44 28, 36 34" />
+                        <path d="M28 30 C32 26, 38 26, 42 30 C45 34, 42 40, 35 44 C28 40, 25 34, 28 30 Z" />
+                        <path d="M22 36 L30 42 M48 36 L40 42" />
+                    </svg>
+                    <h2 class="brush-title text-2xl sm:text-3xl uppercase text-left">
+                        <span class="block line-reveal" style="--line-delay: 0.14s;">SAVE</span>
+                        <span class="block line-reveal" style="--line-delay: 0.30s;">THE</span>
+                        <span class="block line-reveal" style="--line-delay: 0.46s;">DATE!</span>
+                    </h2>
+                </div>
+
+                <!-- Strip Kalender Miring: Januari 1 | (Januari 2) | Januari 3 -->
+                <div class="stagger-item stagger-2 w-full max-w-[325px] -rotate-2 border-t-2 border-b-2 border-crimsonInk py-2 my-1.5 relative bg-paperCream/70">
+                    <div class="grid grid-cols-3 text-center divide-x-2 divide-crimsonInk">
+                        <div class="px-2">
+                            <p class="hand-text text-xs text-crimsonInk">Januari</p>
+                            <p class="brush-title text-2xl sm:text-3xl mt-0.5">1</p>
+                        </div>
+                        <div class="px-2 relative flex flex-col items-center justify-center">
+                            <p class="hand-text text-xs text-crimsonInk">Januari</p>
+                            <div class="relative inline-flex items-center justify-center mt-0.5">
+                                <span class="brush-title text-2xl sm:text-3xl relative z-10">2</span>
+                                <!-- Lingkaran Tinta Gelap Mengelilingi Tanggal 2 -->
+                                <svg class="w-12 h-11 text-inkBody absolute -inset-1 m-auto -rotate-6 pointer-events-none" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                                    <path d="M30 5 C46 4, 55 15, 54 28 C53 41, 41 49, 27 48 C13 47, 5 36, 7 23 C9 11, 20 5, 33 6" />
+                                </svg>
+                            </div>
+                            <span class="hand-text font-bold text-xs text-inkBody -rotate-6 mt-0.5">Wedding Day!</span>
+                        </div>
+                        <div class="px-2">
+                            <p class="hand-text text-xs text-crimsonInk">Januari</p>
+                            <p class="brush-title text-2xl sm:text-3xl mt-0.5">3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dekorasi Buket Kecil & Bola Disko Menggantung + Detail Acara -->
+                <div class="stagger-item stagger-3 relative w-full max-w-[330px] flex flex-col items-center my-1">
+                    <!-- Buket Bunga Kecil (Kiri) -->
+                    <svg class="w-9 h-9 text-crimsonInk/85 absolute left-2 top-1 select-none pointer-events-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="14" r="4" />
+                        <circle cx="28" cy="12" r="4.5" />
+                        <circle cx="33" cy="18" r="3.5" />
+                        <path d="M12 22 L36 22 L28 42 L20 42 Z" />
+                    </svg>
+
+                    <!-- Bola Disko Menggantung (Kanan) -->
+                    <svg class="w-12 h-14 text-crimsonInk/85 absolute right-1 -top-2 select-none pointer-events-none" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                        <line x1="28" y1="0" x2="28" y2="14" />
+                        <circle cx="28" cy="34" r="16" />
+                        <ellipse cx="28" cy="34" rx="8" ry="16" />
+                        <line x1="12" y1="34" x2="44" y2="34" />
+                        <path d="M15 25 Q28 28 41 25 M15 43 Q28 40 41 43" />
+                        <path d="M46 16 L48 21 L53 23 L48 25 L46 30 L44 25 L39 23 L44 21 Z" />
+                    </svg>
+
+                    <p class="line-reveal brush-title text-xl sm:text-2xl" style="--line-delay: 0.66s;">Akad &amp; Resepsi</p>
+                    <p class="line-reveal hand-text font-bold text-sm sm:text-base text-inkBody mt-0.5" style="--line-delay: 0.86s;">
+                        Sabtu, 02 Januari 2027
+                    </p>
+                    <p class="line-reveal hand-text font-bold text-sm sm:text-base text-inkBody" style="--line-delay: 1.06s;">
+                        Pukul 19.30 WITA - Selesai
+                    </p>
+                    <p class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk mt-0.5" style="--line-delay: 1.26s;">
+                        Kelurahan Lamo
+                    </p>
+                    <p class="line-reveal text-[11px] text-inkMuted" style="--line-delay: 1.46s;">
+                        Kec. Batui, Kab. Banggai, Sulawesi Tengah
+                    </p>
+                </div>
+
+                <!-- Hitung Mundur Ringkas -->
+                <div class="stagger-item stagger-4 grid grid-cols-4 gap-1.5 w-full max-w-[300px] my-1.5">
+                    <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
+                        <span id="cd-days" class="brush-title text-base block leading-none">00</span>
+                        <span class="text-[10px] text-inkMuted">Hari</span>
+                    </div>
+                    <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
+                        <span id="cd-hours" class="brush-title text-base block leading-none">00</span>
+                        <span class="text-[10px] text-inkMuted">Jam</span>
+                    </div>
+                    <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
+                        <span id="cd-minutes" class="brush-title text-base block leading-none">00</span>
+                        <span class="text-[10px] text-inkMuted">Menit</span>
+                    </div>
+                    <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
+                        <span id="cd-seconds" class="brush-title text-base block leading-none">00</span>
+                        <span class="text-[10px] text-inkMuted">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Pill Lihat Lokasi -->
+                <div class="stagger-item stagger-5 mt-1.5">
+                    <a href="https://maps.app.goo.gl/9wiHmvmYdFoA2iVW9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-2 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
+                        <i class="fa-solid fa-location-dot text-xs"></i>
+                        <span>Lihat Lokasi</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 5 (Index 4): LOVE STORY                                    -->
+            <!-- ================================================================= -->
+            <article id="slide-4" data-slide-index="4" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-left border-t border-crimsonInk/10">
+                <h2 class="line-reveal brush-title text-3xl sm:text-4xl text-center w-full mb-3.5" style="--line-delay: 0.12s;">
+                    Love Story
+                </h2>
+
+                <!-- Timeline Vertikal Merah dengan 3 Penanda Hati -->
+                <div class="relative pl-6 space-y-3.5 border-l-2 border-crimsonInk/65 ml-3 max-w-[335px]">
+                    <!-- Tahap 1 -->
+                    <div class="stagger-item stagger-2 relative">
+                        <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+                        <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.32s;">Awal Pertemuan</h3>
+                        <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.52s;">
+                            Tidak ada yang benar-benar kebetulan di dunia ini. Pertemuan Dharul &amp; Giovanny hadir dengan cara yang sederhana, hangat, dan penuh makna di waktu yang tepat.
+                        </p>
+                    </div>
+
+                    <!-- Tahap 2 -->
+                    <div class="stagger-item stagger-3 relative">
+                        <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+                        <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.78s;">Perjalanan Bersama</h3>
+                        <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.98s;">
+                            Seiring berjalannya waktu, cerita kecil yang kami lalui tumbuh menjadi saling pengertian, tawa, dan dukungan untuk terus melangkah berdampingan.
+                        </p>
+                    </div>
+
+                    <!-- Tahap 3 -->
+                    <div class="stagger-item stagger-4 relative">
+                        <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
+                            <i class="fa-solid fa-heart"></i>
+                        </span>
+                        <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 1.24s;">Komitmen</h3>
+                        <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 1.44s;">
+                            Dengan rasa syukur dan keyakinan, kami memilih untuk mengikat janji suci dan memulai babak baru menuju keluarga yang sakinah, mawaddah, warahmah.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 6 (Index 5): KONFIRMASI KEHADIRAN (RSVP) & UCAPAN          -->
+            <!-- ================================================================= -->
+            <article id="slide-5" data-slide-index="5" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
+                <h2 class="stagger-item stagger-1 brush-title text-2xl sm:text-3xl mb-0.5">
+                    Kehadiran &amp; Ucapan
+                </h2>
+                <p class="stagger-item stagger-1 font-sans text-[11px] sm:text-xs text-inkBody mb-2.5 max-w-[325px]">
+                    Bagikan harapan dan ucapan terbaik Anda bersama kami
+                </p>
+
+                <!-- Form RSVP & Ucapan sesuai desain referensi -->
+                <form id="rsvpWishForm" onsubmit="submitRsvpWish(event)" class="stagger-item stagger-2 w-full max-w-[345px] bg-white/40 border border-crimsonInk/10 rounded-2xl p-3 text-left space-y-2.5">
+                    <div>
+                        <label for="guestNameInput" class="block font-sans text-xs text-crimsonInk mb-1">Nama</label>
+                        <input type="text" id="guestNameInput" required maxlength="45" placeholder="Nama Anda" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-crimsonInk">
+                    </div>
+
+                    <div>
+                        <p class="font-sans text-xs text-crimsonInk mb-1.5">Apakah Anda akan hadir?</p>
+                        <div class="flex items-center gap-5">
+                            <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
+                                <input type="radio" name="guestAttendance" value="Akan Hadir" checked onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
+                                <span>Akan Hadir</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
+                                <input type="radio" name="guestAttendance" value="Tidak Hadir" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
+                                <span>Tidak Hadir</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guestWishInput" class="block font-sans text-xs text-crimsonInk mb-1">Pesan &amp; Ucapan</label>
+                        <textarea id="guestWishInput" required rows="3" maxlength="250" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody focus:outline-none focus:ring-1 focus:ring-crimsonInk resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-sans font-medium text-xs sm:text-sm shadow transition active:scale-95">
+                        Kirim
+                    </button>
+                </form>
+
+                <!-- Daftar Ucapan & Harapan + Ilustrasi Meja di Pojok Kanan -->
+                <div class="stagger-item stagger-3 relative w-full max-w-[345px] mt-3 flex-1 min-h-[120px] flex flex-col text-left">
+                    <h3 class="font-sans font-bold text-sm sm:text-base text-crimsonInk mb-1.5">
+                        Ucapan &amp; Harapan
+                    </h3>
+
+                    <div id="wishesListContainer" class="relative z-10 flex-1 overflow-y-auto space-y-2 pr-1 max-h-[145px]">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+
+                    <!-- Ilustrasi Garis Tangan Meja, Botol & Gelas di Pojok Kanan Bawah -->
+                    <svg class="w-16 h-20 text-crimsonInk absolute -right-2 -bottom-1 z-20 pointer-events-none select-none" viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 10 H24 V18 L27 23 V42 H15 V23 L18 18 Z" />
+                        <line x1="15" y1="29" x2="27" y2="29" />
+                        <rect x="33" y="16" width="16" height="22" rx="1.5" />
+                        <circle cx="41" cy="24" r="3" />
+                        <line x1="36" y1="32" x2="46" y2="32" />
+                        <path d="M55 24 H65 L64 31 C63.5 34, 56.5 34, 56 31 Z" />
+                        <line x1="60" y1="34" x2="60" y2="42" />
+                        <line x1="56" y1="42" x2="64" y2="42" />
+                        <path d="M8 43 H72 L75 72 C62 66, 48 66, 38 72 C28 66, 16 66, 6 72 Z" />
+                        <path d="M24 70 L18 88 H12 M34 71 L32 88 M48 71 L52 88 M58 70 L64 88 H70" />
+                    </svg>
+                </div>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 7 (Index 6): WEDDING GIFT                                  -->
+            <!-- ================================================================= -->
+            <article id="slide-6" data-slide-index="6" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
+                <h2 class="brush-title text-3xl sm:text-4xl mb-1.5">
+                    <span class="block line-reveal" style="--line-delay: 0.14s;">Wedding</span>
+                    <span class="block line-reveal" style="--line-delay: 0.32s;">Gift</span>
+                </h2>
+
+                <p class="hand-text text-xs sm:text-sm text-inkBody leading-snug max-w-[325px] mb-2.5">
+                    <span class="block line-reveal" style="--line-delay: 0.52s;">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami.</span>
+                    <span class="block line-reveal" style="--line-delay: 0.76s;">Dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi melalui dibawah ini.</span>
+                </p>
+
+                <!-- Baris Kartu Rekening + Ilustrasi Meja & Gelas di Kiri -->
+                <div class="stagger-item stagger-3 w-full max-w-[345px] flex items-start gap-2">
+                    <!-- Ilustrasi Meja & Gelas di Sisi Kiri -->
+                    <svg class="w-12 h-14 text-crimsonInk/85 shrink-0 mt-2 select-none pointer-events-none" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 10 L18 22 M15 10 L21 10 L20 16 L16 16 Z" />
+                        <rect x="27" y="8" width="10" height="14" rx="1.5" />
+                        <path d="M8 24 L48 24 L44 36 C36 32, 20 32, 12 36 Z" />
+                        <path d="M28 33 L28 52 M18 54 L28 48 L38 54" />
+                    </svg>
+
+                    <!-- Dua Kartu Tiket Rekening & E-Wallet -->
+                    <div class="flex-1 min-w-0 space-y-2.5 text-left">
+                        <!-- Kartu 1: DANA -->
+                        <div class="ticket-card bg-paperWarm p-3 -rotate-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-full bg-crimsonInk text-paperCream flex items-center justify-center shadow-sm shrink-0">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="5" width="20" height="14" rx="3" />
+                                            <path d="M16 12h.01" />
+                                            <path d="M2 10h20" />
+                                        </svg>
+                                    </span>
+                                    <span id="bankLabel1" class="brush-title text-lg leading-none">DANA</span>
+                                </div>
+                                <button type="button" onclick="copyAccountNumber('accNum1', 'DANA')" class="text-[11px] bg-crimsonInk/10 hover:bg-crimsonInk/20 text-crimsonInk px-2.5 py-0.5 rounded-full font-semibold shrink-0 transition active:scale-95">
+                                    <i class="fa-regular fa-copy mr-1"></i>Salin
+                                </button>
+                            </div>
+                            <p id="accNum1" class="hand-text font-bold text-base text-inkBody tracking-wider mt-1">0815-4337-8840</p>
+                            <p id="accHolder1" class="hand-text text-xs text-inkMuted break-words">Account name: Dharul Fikri</p>
+                        </div>
+
+                        <!-- Kartu 2: BRI -->
+                        <div class="ticket-card bg-paperWarm p-3 rotate-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-6 h-6 rounded-full bg-crimsonInk text-paperCream flex items-center justify-center shadow-sm shrink-0">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 10L12 4l9 6" />
+                                            <path d="M5 10v8M9 10v8M15 10v8M19 10v8" />
+                                            <path d="M3 18h18" />
+                                        </svg>
+                                    </span>
+                                    <span id="bankLabel2" class="brush-title text-lg leading-none">BRI</span>
+                                </div>
+                                <button type="button" onclick="copyAccountNumber('accNum2', 'BRI')" class="text-[11px] bg-crimsonInk/10 hover:bg-crimsonInk/20 text-crimsonInk px-2.5 py-0.5 rounded-full font-semibold shrink-0 transition active:scale-95">
+                                    <i class="fa-regular fa-copy mr-1"></i>Salin
+                                </button>
+                            </div>
+                            <p id="accNum2" class="hand-text font-bold text-base text-inkBody tracking-wider mt-1">7576-0102-9519-531</p>
+                            <p id="accHolder2" class="hand-text text-xs text-inkMuted break-words">Account name: Dharul Fikri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="line-reveal hand-text text-xs text-inkBody leading-snug max-w-[315px] mt-2.5 mb-2" style="--line-delay: 1.04s;">
+                    Dan bisa mengirimkan hadiah dalam bentuk fisik melalui konfirmasi ke nomor berikut:
+                </p>
+
+                <a id="waConfirmLink" href="https://wa.me/6281543378840?text=Halo%20Dharul%20%26%20Giovanny%2C%20saya%20ingin%20konfirmasi%20tanda%20kasih%20%2F%20hadiah%20pernikahan." target="_blank" rel="noopener noreferrer" class="stagger-item stagger-5 inline-flex items-center justify-center gap-1.5 px-6 py-2 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Nomor WhatsApp</span>
+                </a>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- BAGIAN 8 (Index 7): CLOSING & PHOTOBOOTH FILM STRIP               -->
+            <!-- ================================================================= -->
+            <article id="slide-7" data-slide-index="7" class="slide-panel min-h-full px-4 pt-10 pb-20 flex items-center justify-between gap-2 border-t border-crimsonInk/10">
+                <!-- Sisi Kiri: Teks Penutup, Nama Dharul & Giovanny, dan Buket Tulip -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between py-2 pr-1 text-left">
+                    <div>
+                        <h2 class="brush-title text-2xl sm:text-3xl uppercase">
+                            <span class="block line-reveal" style="--line-delay: 0.14s;">OUR BIG DAY</span>
+                            <span class="block line-reveal" style="--line-delay: 0.36s;">AWAITS</span>
+                        </h2>
+                        <p class="brush-title text-xl sm:text-2xl uppercase mt-3">
+                            <span class="block line-reveal" style="--line-delay: 0.60s;">SEE YOU</span>
+                            <span class="block line-reveal" style="--line-delay: 0.82s;">ON 02.01.27</span>
+                        </p>
+                        <p class="line-reveal couple-name-fit text-crimsonInk mt-2" style="--line-delay: 1.06s;">
+                            Dharul &amp; Giovanny
+                        </p>
+                    </div>
+
+                    <div class="line-reveal bg-paperWarm border border-crimsonInk/25 rounded-lg px-2.5 py-1.5 my-1" style="--line-delay: 1.30s;">
+                        <p class="hand-text font-bold text-xs text-crimsonInk">
                             Turut Mengundang: Bapak &amp; Ibu
                         </p>
                     </div>
-                </article>
 
-                <!-- =========================================================== -->
-                <!-- SLIDE 4 (Index 3): SAVE THE DATE CALENDAR & EVENT DETAILS   -->
-                <!-- =========================================================== -->
-                <article id="slide-3" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-1.5">
-                    <!-- Top-left Tangan Bergandengan + Top-right SAVE THE DATE! -->
-                    <div class="stagger-item stagger-1 flex items-center justify-center gap-3 mb-1.5">
-                        <svg class="w-14 h-12 text-crimsonInk shrink-0 select-none" viewBox="0 0 70 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 18 C18 22, 26 28, 34 34" />
-                            <path d="M64 18 C52 22, 44 28, 36 34" />
-                            <path d="M28 30 C32 26, 38 26, 42 30 C45 34, 42 40, 35 44 C28 40, 25 34, 28 30 Z" />
-                            <path d="M22 36 L30 42 M48 36 L40 42" />
-                        </svg>
-                        <h2 class="brush-title text-2xl sm:text-3xl uppercase text-left">
-                            <span class="block line-reveal" style="--line-delay: 0.14s;">SAVE</span>
-                            <span class="block line-reveal" style="--line-delay: 0.30s;">THE</span>
-                            <span class="block line-reveal" style="--line-delay: 0.46s;">DATE!</span>
-                        </h2>
-                    </div>
-
-                    <!-- Strip Kalender Miring: Januari 1 | (Januari 2) | Januari 3 -->
-                    <div class="stagger-item stagger-2 w-full max-w-[325px] -rotate-2 border-t-2 border-b-2 border-crimsonInk py-2 my-1.5 relative bg-paperCream/70">
-                        <div class="grid grid-cols-3 text-center divide-x-2 divide-crimsonInk">
-                            <div class="px-2">
-                                <p class="hand-text text-xs text-crimsonInk">Januari</p>
-                                <p class="brush-title text-2xl sm:text-3xl mt-0.5">1</p>
-                            </div>
-                            <div class="px-2 relative flex flex-col items-center justify-center">
-                                <p class="hand-text text-xs text-crimsonInk">Januari</p>
-                                <div class="relative inline-flex items-center justify-center mt-0.5">
-                                    <span class="brush-title text-2xl sm:text-3xl relative z-10">2</span>
-                                    <!-- Lingkaran Tinta Gelap Mengelilingi Tanggal 2 -->
-                                    <svg class="w-12 h-11 text-inkBody absolute -inset-1 m-auto -rotate-6 pointer-events-none" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                                        <path d="M30 5 C46 4, 55 15, 54 28 C53 41, 41 49, 27 48 C13 47, 5 36, 7 23 C9 11, 20 5, 33 6" />
-                                    </svg>
-                                </div>
-                                <span class="hand-text font-bold text-xs text-inkBody -rotate-6 mt-0.5">Wedding Day!</span>
-                            </div>
-                            <div class="px-2">
-                                <p class="hand-text text-xs text-crimsonInk">Januari</p>
-                                <p class="brush-title text-2xl sm:text-3xl mt-0.5">3</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Dekorasi Buket Kecil & Bola Disko Menggantung + Detail Acara -->
-                    <div class="stagger-item stagger-3 relative w-full max-w-[330px] flex flex-col items-center my-1">
-                        <!-- Buket Bunga Kecil (Kiri) -->
-                        <svg class="w-9 h-9 text-crimsonInk/85 absolute left-2 top-1 select-none pointer-events-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="18" cy="14" r="4" />
-                            <circle cx="28" cy="12" r="4.5" />
-                            <circle cx="33" cy="18" r="3.5" />
-                            <path d="M12 22 L36 22 L28 42 L20 42 Z" />
-                        </svg>
-
-                        <!-- Bola Disko Menggantung (Kanan) -->
-                        <svg class="w-12 h-14 text-crimsonInk/85 absolute right-1 -top-2 select-none pointer-events-none" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                            <line x1="28" y1="0" x2="28" y2="14" />
-                            <circle cx="28" cy="34" r="16" />
-                            <ellipse cx="28" cy="34" rx="8" ry="16" />
-                            <line x1="12" y1="34" x2="44" y2="34" />
-                            <path d="M15 25 Q28 28 41 25 M15 43 Q28 40 41 43" />
-                            <path d="M46 16 L48 21 L53 23 L48 25 L46 30 L44 25 L39 23 L44 21 Z" />
-                        </svg>
-
-                        <p class="line-reveal brush-title text-xl sm:text-2xl" style="--line-delay: 0.66s;">Akad &amp; Resepsi</p>
-                        <p class="line-reveal hand-text font-bold text-sm sm:text-base text-inkBody mt-0.5" style="--line-delay: 0.86s;">
-                            Sabtu, 02 Januari 2027
-                        </p>
-                        <p class="line-reveal hand-text font-bold text-sm sm:text-base text-inkBody" style="--line-delay: 1.06s;">
-                            Pukul 19.30 WITA - Selesai
-                        </p>
-                        <p class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk mt-0.5" style="--line-delay: 1.26s;">
-                            Kelurahan Lamo
-                        </p>
-                        <p class="line-reveal text-[11px] text-inkMuted" style="--line-delay: 1.46s;">
-                            Kec. Batui, Kab. Banggai, Sulawesi Tengah
-                        </p>
-                    </div>
-
-                    <!-- Hitung Mundur Ringkas -->
-                    <div class="stagger-item stagger-4 grid grid-cols-4 gap-1.5 w-full max-w-[300px] my-1.5">
-                        <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
-                            <span id="cd-days" class="brush-title text-base block leading-none">00</span>
-                            <span class="text-[10px] text-inkMuted">Hari</span>
-                        </div>
-                        <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
-                            <span id="cd-hours" class="brush-title text-base block leading-none">00</span>
-                            <span class="text-[10px] text-inkMuted">Jam</span>
-                        </div>
-                        <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
-                            <span id="cd-minutes" class="brush-title text-base block leading-none">00</span>
-                            <span class="text-[10px] text-inkMuted">Menit</span>
-                        </div>
-                        <div class="bg-paperWarm border border-crimsonInk/25 rounded-lg py-1">
-                            <span id="cd-seconds" class="brush-title text-base block leading-none">00</span>
-                            <span class="text-[10px] text-inkMuted">Detik</span>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Pill Lihat Lokasi (Terhubung Langsung ke URL Google Maps Pengguna) -->
-                    <div class="stagger-item stagger-5 mt-1.5">
-                        <a href="https://maps.app.goo.gl/9wiHmvmYdFoA2iVW9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-2 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
-                            <i class="fa-solid fa-location-dot text-xs"></i>
-                            <span>Lihat Lokasi</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 5 (Index 4): LOVE STORY                                 -->
-                <!-- =========================================================== -->
-                <article id="slide-4" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-left overflow-y-auto py-2">
-                    <h2 class="line-reveal brush-title text-3xl sm:text-4xl text-center w-full mb-3.5" style="--line-delay: 0.12s;">
-                        Love Story
-                    </h2>
-
-                    <!-- Timeline Vertikal Merah dengan 3 Penanda Hati -->
-                    <div class="relative pl-6 space-y-3.5 border-l-2 border-crimsonInk/65 ml-3 max-w-[335px]">
-                        <!-- Tahap 1 -->
-                        <div class="stagger-item stagger-2 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.32s;">Awal Pertemuan</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.52s;">
-                                Tidak ada yang benar-benar kebetulan di dunia ini. Pertemuan Dharul &amp; Giovanny hadir dengan cara yang sederhana, hangat, dan penuh makna di waktu yang tepat.
-                            </p>
-                        </div>
-
-                        <!-- Tahap 2 -->
-                        <div class="stagger-item stagger-3 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 0.78s;">Perjalanan Bersama</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 0.98s;">
-                                Seiring berjalannya waktu, cerita kecil yang kami lalui tumbuh menjadi saling pengertian, tawa, dan dukungan untuk terus melangkah berdampingan.
-                            </p>
-                        </div>
-
-                        <!-- Tahap 3 -->
-                        <div class="stagger-item stagger-4 relative">
-                            <span class="w-4 h-4 rounded-full bg-crimsonInk text-paperCream text-[9px] flex items-center justify-center absolute -left-[33px] top-1 shadow">
-                                <i class="fa-solid fa-heart"></i>
-                            </span>
-                            <h3 class="line-reveal hand-text font-bold text-base sm:text-lg text-crimsonInk leading-tight" style="--line-delay: 1.24s;">Komitmen</h3>
-                            <p class="line-reveal hand-text text-xs sm:text-[13px] text-inkBody leading-snug mt-0.5" style="--line-delay: 1.44s;">
-                                Dengan rasa syukur dan keyakinan, kami memilih untuk mengikat janji suci dan memulai babak baru menuju keluarga yang sakinah, mawaddah, warahmah.
-                            </p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 6 (Index 5): KONFIRMASI KEHADIRAN (RSVP) & UCAPAN       -->
-                <!-- =========================================================== -->
-                <article id="slide-5" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-start text-center overflow-y-auto py-1.5">
-                    <h2 class="stagger-item stagger-1 brush-title text-2xl sm:text-3xl mb-0.5">
-                        Kehadiran &amp; Ucapan
-                    </h2>
-                    <p class="stagger-item stagger-1 font-sans text-[11px] sm:text-xs text-inkBody mb-2.5 max-w-[325px]">
-                        Bagikan harapan dan ucapan terbaik Anda bersama kami
-                    </p>
-
-                    <!-- Form RSVP & Ucapan sesuai desain referensi -->
-                    <form id="rsvpWishForm" onsubmit="submitRsvpWish(event)" class="stagger-item stagger-2 w-full max-w-[345px] bg-white/40 border border-crimsonInk/10 rounded-2xl p-3 text-left space-y-2.5">
-                        <div>
-                            <label for="guestNameInput" class="block font-sans text-xs text-crimsonInk mb-1">Nama</label>
-                            <input type="text" id="guestNameInput" required maxlength="45" placeholder="Nama Anda" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-crimsonInk">
-                        </div>
-
-                        <div>
-                            <p class="font-sans text-xs text-crimsonInk mb-1.5">Apakah Anda akan hadir?</p>
-                            <div class="flex items-center gap-5">
-                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
-                                    <input type="radio" name="guestAttendance" value="Akan Hadir" checked onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
-                                    <span>Akan Hadir</span>
-                                </label>
-                                <label class="inline-flex items-center gap-2 cursor-pointer font-sans text-xs text-inkBody">
-                                    <input type="radio" name="guestAttendance" value="Tidak Hadir" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-4 h-4 accent-crimsonInk cursor-pointer">
-                                    <span>Tidak Hadir</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="guestWishInput" class="block font-sans text-xs text-crimsonInk mb-1">Pesan &amp; Ucapan</label>
-                            <textarea id="guestWishInput" required rows="3" maxlength="250" onfocus="pauseAutoOnInput(true)" onblur="pauseAutoOnInput(false)" class="w-full px-3 py-1.5 rounded-lg border border-crimsonInk bg-white text-xs text-inkBody focus:outline-none focus:ring-1 focus:ring-crimsonInk resize-none"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-2 px-4 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-sans font-medium text-xs sm:text-sm shadow transition active:scale-95">
-                            Kirim
-                        </button>
-                    </form>
-
-                    <!-- Daftar Ucapan & Harapan + Ilustrasi Meja di Pojok Kanan -->
-                    <div class="stagger-item stagger-3 relative w-full max-w-[345px] mt-3 flex-1 min-h-[120px] flex flex-col text-left">
-                        <h3 class="font-sans font-bold text-sm sm:text-base text-crimsonInk mb-1.5">
-                            Ucapan &amp; Harapan
-                        </h3>
-
-                        <div id="wishesListContainer" class="relative z-10 flex-1 overflow-y-auto space-y-2 pr-1 max-h-[145px]">
-                            <!-- Diisi otomatis via JavaScript -->
-                        </div>
-
-                        <!-- Ilustrasi Garis Tangan Meja, Botol & Gelas di Pojok Kanan Bawah -->
-                        <svg class="w-16 h-20 text-crimsonInk absolute -right-2 -bottom-1 z-20 pointer-events-none select-none" viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- Botol kiri -->
-                            <path d="M18 10 H24 V18 L27 23 V42 H15 V23 L18 18 Z" />
-                            <line x1="15" y1="29" x2="27" y2="29" />
-                            <!-- Bingkai menu / foto kecil di tengah -->
-                            <rect x="33" y="16" width="16" height="22" rx="1.5" />
-                            <circle cx="41" cy="24" r="3" />
-                            <line x1="36" y1="32" x2="46" y2="32" />
-                            <!-- Gelas anggur di kanan -->
-                            <path d="M55 24 H65 L64 31 C63.5 34, 56.5 34, 56 31 Z" />
-                            <line x1="60" y1="34" x2="60" y2="42" />
-                            <line x1="56" y1="42" x2="64" y2="42" />
-                            <!-- Taplak meja menjuntai -->
-                            <path d="M8 43 H72 L75 72 C62 66, 48 66, 38 72 C28 66, 16 66, 6 72 Z" />
-                            <!-- Kaki meja melengkung -->
-                            <path d="M24 70 L18 88 H12 M34 71 L32 88 M48 71 L52 88 M58 70 L64 88 H70" />
+                    <!-- Ilustrasi Buket Bunga Tulip di Kiri Bawah -->
+                    <div class="stagger-item stagger-3 flex items-end select-none pointer-events-none">
+                        <svg class="w-24 h-24 text-crimsonInk" viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M26 38 C24 26, 30 22, 33 28 C36 22, 42 26, 40 38 C38 44, 28 44, 26 38 Z" />
+                            <path d="M48 30 C46 18, 52 14, 55 20 C58 14, 64 18, 62 30 C60 36, 50 36, 48 30 Z" />
+                            <path d="M68 40 C66 28, 72 24, 75 30 C78 24, 84 28, 82 40 C80 46, 70 46, 68 40 Z" />
+                            <path d="M18 52 L88 52 L72 98 L34 98 Z" />
+                            <path d="M18 52 L53 98 L88 52" />
+                            <path d="M41 78 C49 74, 57 74, 65 78" stroke-width="2.3" />
                         </svg>
                     </div>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 7 (Index 6): WEDDING GIFT                               -->
-                <!-- =========================================================== -->
-                <article id="slide-6" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex flex-col items-center justify-center text-center overflow-y-auto py-1.5">
-                    <h2 class="brush-title text-3xl sm:text-4xl mb-1.5">
-                        <span class="block line-reveal" style="--line-delay: 0.14s;">Wedding</span>
-                        <span class="block line-reveal" style="--line-delay: 0.32s;">Gift</span>
-                    </h2>
-
-                    <p class="hand-text text-xs sm:text-sm text-inkBody leading-snug max-w-[325px] mb-2.5">
-                        <span class="block line-reveal" style="--line-delay: 0.52s;">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami.</span>
-                        <span class="block line-reveal" style="--line-delay: 0.76s;">Dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi melalui dibawah ini.</span>
-                    </p>
-
-                    <!-- Baris Kartu Rekening + Ilustrasi Meja & Gelas di Kiri -->
-                    <div class="stagger-item stagger-3 w-full max-w-[345px] flex items-start gap-2">
-                        <!-- Ilustrasi Meja & Gelas di Sisi Kiri -->
-                        <svg class="w-12 h-14 text-crimsonInk/85 shrink-0 mt-2 select-none pointer-events-none" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 10 L18 22 M15 10 L21 10 L20 16 L16 16 Z" />
-                            <rect x="27" y="8" width="10" height="14" rx="1.5" />
-                            <path d="M8 24 L48 24 L44 36 C36 32, 20 32, 12 36 Z" />
-                            <path d="M28 33 L28 52 M18 54 L28 48 L38 54" />
-                        </svg>
-
-                        <!-- Dua Kartu Tiket Rekening & E-Wallet -->
-                        <div class="flex-1 min-w-0 space-y-2.5 text-left">
-                            <!-- Kartu 1: DANA -->
-                            <div class="ticket-card bg-paperWarm p-3 -rotate-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        <!-- Ikon/Badge DANA gaya ilustrasi marun-krem -->
-                                        <span class="w-6 h-6 rounded-full bg-crimsonInk text-paperCream flex items-center justify-center shadow-sm shrink-0">
-                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <rect x="2" y="5" width="20" height="14" rx="3" />
-                                                <path d="M16 12h.01" />
-                                                <path d="M2 10h20" />
-                                            </svg>
-                                        </span>
-                                        <span id="bankLabel1" class="brush-title text-lg leading-none">DANA</span>
-                                    </div>
-                                    <button type="button" onclick="copyAccountNumber('accNum1', 'DANA')" class="text-[11px] bg-crimsonInk/10 hover:bg-crimsonInk/20 text-crimsonInk px-2.5 py-0.5 rounded-full font-semibold shrink-0 transition active:scale-95">
-                                        <i class="fa-regular fa-copy mr-1"></i>Salin
-                                    </button>
-                                </div>
-                                <p id="accNum1" class="hand-text font-bold text-base text-inkBody tracking-wider mt-1">081543378840</p>
-                                <p id="accHolder1" class="hand-text text-xs text-inkMuted break-words">Account name: Dharul Fikri</p>
-                            </div>
-
-                            <!-- Kartu 2: BRI -->
-                            <div class="ticket-card bg-paperWarm p-3 rotate-1">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        <!-- Ikon/Badge BRI gaya ilustrasi marun-krem -->
-                                        <span class="w-6 h-6 rounded-full bg-crimsonInk text-paperCream flex items-center justify-center shadow-sm shrink-0">
-                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M3 10L12 4l9 6" />
-                                                <path d="M5 10v8M9 10v8M15 10v8M19 10v8" />
-                                                <path d="M3 18h18" />
-                                            </svg>
-                                        </span>
-                                        <span id="bankLabel2" class="brush-title text-lg leading-none">BRI</span>
-                                    </div>
-                                    <button type="button" onclick="copyAccountNumber('accNum2', 'BRI')" class="text-[11px] bg-crimsonInk/10 hover:bg-crimsonInk/20 text-crimsonInk px-2.5 py-0.5 rounded-full font-semibold shrink-0 transition active:scale-95">
-                                        <i class="fa-regular fa-copy mr-1"></i>Salin
-                                    </button>
-                                </div>
-                                <p id="accNum2" class="hand-text font-bold text-base text-inkBody tracking-wider mt-1">757601029519531</p>
-                                <p id="accHolder2" class="hand-text text-xs text-inkMuted break-words">Account name: Dharul Fikri</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="line-reveal hand-text text-xs text-inkBody leading-snug max-w-[315px] mt-2.5 mb-2" style="--line-delay: 1.04s;">
-                        Dan bisa mengirimkan hadiah dalam bentuk fisik melalui konfirmasi ke nomor berikut:
-                    </p>
-
-                    <a id="waConfirmLink" href="https://wa.me/6281543378840?text=Halo%20Dharul%20%26%20Giovanny%2C%20saya%20ingin%20konfirmasi%20tanda%20kasih%20%2F%20hadiah%20pernikahan." target="_blank" rel="noopener noreferrer" class="stagger-item stagger-5 inline-flex items-center justify-center gap-1.5 px-6 py-2 rounded-lg bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-base sm:text-lg shadow transition active:scale-95">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Nomor WhatsApp</span>
-                    </a>
-                </article>
-
-                <!-- =========================================================== -->
-                <!-- SLIDE 8 (Index 7): CLOSING & PHOTOBOOTH FILM STRIP            -->
-                <!-- =========================================================== -->
-                <article id="slide-7" class="slide-panel slide-hidden absolute inset-x-4 top-2 bottom-2 flex items-stretch justify-between gap-2 overflow-hidden py-1">
-                    <!-- Sisi Kiri: Teks Penutup, Nama Dharul & Giovanny, dan Buket Tulip -->
-                    <div class="flex-1 min-w-0 flex flex-col justify-between py-2 pr-1 text-left">
-                        <div>
-                            <h2 class="brush-title text-2xl sm:text-3xl uppercase">
-                                <span class="block line-reveal" style="--line-delay: 0.14s;">OUR BIG DAY</span>
-                                <span class="block line-reveal" style="--line-delay: 0.36s;">AWAITS</span>
-                            </h2>
-                            <p class="brush-title text-xl sm:text-2xl uppercase mt-3">
-                                <span class="block line-reveal" style="--line-delay: 0.60s;">SEE YOU</span>
-                                <span class="block line-reveal" style="--line-delay: 0.82s;">ON 02.01.27</span>
-                            </p>
-                            <p class="line-reveal couple-name-fit text-crimsonInk mt-2" style="--line-delay: 1.06s;">
-                                Dharul &amp; Giovanny
-                            </p>
-                        </div>
-
-                        <div class="line-reveal bg-paperWarm border border-crimsonInk/25 rounded-lg px-2.5 py-1.5 my-1" style="--line-delay: 1.30s;">
-                            <p class="hand-text font-bold text-xs text-crimsonInk">
-                                Turut Mengundang: Bapak &amp; Ibu
-                            </p>
-                        </div>
-
-                        <!-- Ilustrasi Buket Bunga Tulip di Kiri Bawah -->
-                        <div class="stagger-item stagger-3 flex items-end select-none pointer-events-none">
-                            <svg class="w-24 h-24 text-crimsonInk" viewBox="0 0 110 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <!-- Kelopak Tulip -->
-                                <path d="M26 38 C24 26, 30 22, 33 28 C36 22, 42 26, 40 38 C38 44, 28 44, 26 38 Z" />
-                                <path d="M48 30 C46 18, 52 14, 55 20 C58 14, 64 18, 62 30 C60 36, 50 36, 48 30 Z" />
-                                <path d="M68 40 C66 28, 72 24, 75 30 C78 24, 84 28, 82 40 C80 46, 70 46, 68 40 Z" />
-                                <!-- Daun & Kertas Pembungkus Buket -->
-                                <path d="M18 52 L88 52 L72 98 L34 98 Z" />
-                                <path d="M18 52 L53 98 L88 52" />
-                                <path d="M41 78 C49 74, 57 74, 65 78" stroke-width="2.3" />
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- Sisi Kanan: Strip Foto Vertikal Miring Berbingkai Merah (3 Slot Foto) -->
-                    <div class="stagger-item stagger-2 w-24 sm:w-28 flex flex-col justify-center items-center shrink-0">
-                        <div class="w-full bg-crimsonInk p-1.5 rounded-md rotate-3 shadow-lg space-y-1.5">
-                            <!-- Slot Foto 1 -->
-                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
-                                <img id="imgStrip1" src="" alt="Foto Strip 1" class="hidden w-full h-full object-cover">
-                                <div id="placeholderStrip1" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
-                                    <i class="fa-solid fa-camera text-xs"></i>
-                                </div>
-                            </div>
-
-                            <!-- Slot Foto 2 -->
-                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
-                                <img id="imgStrip2" src="" alt="Foto Strip 2" class="hidden w-full h-full object-cover">
-                                <div id="placeholderStrip2" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
-                                    <i class="fa-solid fa-camera text-xs"></i>
-                                </div>
-                            </div>
-
-                            <!-- Slot Foto 3 -->
-                            <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
-                                <img id="imgStrip3" src="" alt="Foto Strip 3" class="hidden w-full h-full object-cover">
-                                <div id="placeholderStrip3" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
-                                    <i class="fa-solid fa-camera text-xs"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- Footer Navigasi Bawah: Prev / Next + 8 Titik Navigasi (Titik 1 = Cover) -->
-            <footer class="relative z-30 pb-12 sm:pb-5 pt-2 px-5 flex items-center justify-between bg-paperCream/90 backdrop-blur-sm border-t border-crimsonInk/10">
-                <button type="button" onclick="prevSlide()" class="w-9 h-9 rounded-full bg-crimsonInk/10 hover:bg-crimsonInk/20 border border-crimsonInk/30 text-crimsonInk flex items-center justify-center transition active:scale-90" aria-label="Slide Sebelumnya">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-
-                <!-- 8 Titik Navigasi: Index 0 = Cover (Slide 1), Index 1..7 = Slide 2..8 -->
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="goToSlide(0)" id="dot-0" title="Slide 1: Cover" class="w-2 h-2 rounded-full bg-crimsonInk/30 hover:bg-crimsonInk transition-all"></button>
-                    <button type="button" onclick="goToSlide(1)" id="dot-1" title="Slide 2: Save The Date & QS. Ar-Rum: 21" class="w-4 h-2 rounded-full bg-crimsonInk transition-all"></button>
-                    <button type="button" onclick="goToSlide(2)" id="dot-2" title="Slide 3: Bride & Groom" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(3)" id="dot-3" title="Slide 4: Kalender & Lokasi" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(4)" id="dot-4" title="Slide 5: Love Story" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(5)" id="dot-5" title="Slide 6: Kehadiran & Ucapan" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(6)" id="dot-6" title="Slide 7: Wedding Gift" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
-                    <button type="button" onclick="goToSlide(7)" id="dot-7" title="Slide 8: Our Big Day Awaits" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
                 </div>
 
-                <button type="button" onclick="nextSlide()" class="w-9 h-9 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream flex items-center justify-center shadow transition active:scale-90" aria-label="Slide Berikutnya">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
-            </footer>
+                <!-- Sisi Kanan: Strip Foto Vertikal Miring Berbingkai Merah (3 Slot Foto) -->
+                <div class="stagger-item stagger-2 w-24 sm:w-28 flex flex-col justify-center items-center shrink-0">
+                    <div class="w-full bg-crimsonInk p-1.5 rounded-md rotate-3 shadow-lg space-y-1.5">
+                        <!-- Slot Foto 1 -->
+                        <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <img id="imgStrip1" src="" alt="Foto Strip 1" class="hidden w-full h-full object-cover">
+                            <div id="placeholderStrip1" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Slot Foto 2 -->
+                        <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <img id="imgStrip2" src="" alt="Foto Strip 2" class="hidden w-full h-full object-cover">
+                            <div id="placeholderStrip2" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                            </div>
+                        </div>
+
+                        <!-- Slot Foto 3 -->
+                        <div class="block w-full aspect-square bg-paperCream overflow-hidden relative">
+                            <img id="imgStrip3" src="" alt="Foto Strip 3" class="hidden w-full h-full object-cover">
+                            <div id="placeholderStrip3" class="w-full h-full flex flex-col items-center justify-center text-crimsonInk/80 p-1 text-center">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
         </div>
+
+        <!-- Bar Navigasi Bawah Mengambang (Muncul Setelah Open Invitation): Gulir Atas / Bawah + 8 Titik -->
+        <footer id="floatingBottomNav" class="hidden fixed sm:absolute bottom-0 inset-x-0 z-30 pb-10 sm:pb-4 pt-2 px-5 flex items-center justify-between bg-paperCream/90 backdrop-blur-sm border-t border-crimsonInk/10">
+            <button type="button" onclick="prevSlide()" class="w-9 h-9 rounded-full bg-crimsonInk/10 hover:bg-crimsonInk/20 border border-crimsonInk/30 text-crimsonInk flex items-center justify-center transition active:scale-90" aria-label="Bagian Sebelumnya">
+                <i class="fa-solid fa-chevron-up text-xs"></i>
+            </button>
+
+            <!-- 8 Titik Navigasi Vertikal: Index 0 = Cover, Index 1..7 = Bagian 2..8 -->
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="goToSlide(0)" id="dot-0" title="Bagian 1: Cover" class="w-4 h-2 rounded-full bg-crimsonInk transition-all"></button>
+                <button type="button" onclick="goToSlide(1)" id="dot-1" title="Bagian 2: Save The Date & QS. Ar-Rum: 21" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(2)" id="dot-2" title="Bagian 3: Bride & Groom" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(3)" id="dot-3" title="Bagian 4: Kalender & Lokasi" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(4)" id="dot-4" title="Bagian 5: Love Story" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(5)" id="dot-5" title="Bagian 6: Kehadiran & Ucapan" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(6)" id="dot-6" title="Bagian 7: Wedding Gift" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+                <button type="button" onclick="goToSlide(7)" id="dot-7" title="Bagian 8: Our Big Day Awaits" class="w-2 h-2 rounded-full bg-crimsonInk/30 transition-all"></button>
+            </div>
+
+            <button type="button" onclick="nextSlide()" class="w-9 h-9 rounded-full bg-crimsonInk hover:bg-crimsonDeep text-paperCream flex items-center justify-center shadow transition active:scale-90" aria-label="Bagian Berikutnya">
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+        </footer>
 
     </main>
 
     <!-- ===================================================================== -->
-    <!-- LOGIKA JAVASCRIPT: 8 SLIDE, AUTO-SLIDE, MUSIK & RSVP/UCAPAN           -->
+    <!-- LOGIKA JAVASCRIPT: MODE GULIR KE BAWAH (VERTICAL SCROLL) & MUSIK      -->
     <!-- ===================================================================== -->
     <script>
         const TOTAL_SLIDES = 8;
-        const SLIDE_DURATION_MS = 9600;
-        const TRANSITION_DURATION_MS = 1450;
-        const WA_NUMBER = '6281543378840';
 
         let currentSlide = 0;
-        let isAutoSlide = true;
         let isTypingInput = false;
-        let slideProgress = 0;
-        let progressInterval = null;
         let isInvitationOpened = false;
-        let exitCleanupTimers = {};
         let toastTimer = null;
 
         // State Musik
@@ -1102,20 +1045,6 @@
             showToast(`Nomor ${bankName} (${value}) disalin!`);
         }
 
-        function updateCustomText(targetId, value, formatParentLine) {
-            const el = document.getElementById(targetId);
-            if (!el) return;
-            const clean = value.trim();
-            if (formatParentLine) {
-                el.innerHTML = clean.replace(/^(Putra dari|Putri dari)\s+/i, '$1<br>');
-            } else {
-                el.textContent = clean;
-            }
-            try {
-                localStorage.setItem('dg_custom_' + targetId, clean);
-            } catch (e) {}
-        }
-
         function updateMusicUI(playing) {
             isMusicPlaying = playing;
         }
@@ -1207,182 +1136,76 @@
             } catch (e) {}
 
             isInvitationOpened = true;
-            const cover = document.getElementById('coverScreen');
-            const slidesWrapper = document.getElementById('slidesWrapper');
-
-            if (cover) {
-                cover.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
-                cover.classList.add('opacity-0', 'scale-[1.05]', 'pointer-events-none');
-            }
-
-            if (slidesWrapper) {
-                slidesWrapper.classList.remove('opacity-0', 'scale-[0.985]', 'pointer-events-none');
-                slidesWrapper.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            for (let i = 1; i < TOTAL_SLIDES; i++) {
-                const el = document.getElementById(`slide-${i}`);
-                if (el) {
-                    el.classList.remove('slide-active', 'slide-exiting');
-                    el.classList.add('slide-hidden');
-                }
-            }
+            const nav = document.getElementById('floatingBottomNav');
+            if (nav) nav.classList.remove('hidden');
 
             goToSlide(1);
-            startAutoSlideTimer();
         }
 
         function closeInvitation() {
-            isInvitationOpened = false;
-            const previousIndex = currentSlide;
-            currentSlide = 0;
-            slideProgress = 0;
-            stopAutoSlideTimer();
+            goToSlide(0);
+        }
 
-            const cover = document.getElementById('coverScreen');
-            const slidesWrapper = document.getElementById('slidesWrapper');
-
-            if (previousIndex >= 1) {
-                const prevEl = document.getElementById(`slide-${previousIndex}`);
-                if (prevEl) {
-                    prevEl.classList.remove('slide-active');
-                    prevEl.classList.add('slide-exiting');
+        function setActiveIndicator(index) {
+            currentSlide = index;
+            for (let i = 0; i < TOTAL_SLIDES; i++) {
+                const dotEl = document.getElementById(`dot-${i}`);
+                if (dotEl) {
+                    dotEl.className = (i === index)
+                        ? 'w-4 h-2 rounded-full bg-crimsonInk transition-all duration-300'
+                        : 'w-2 h-2 rounded-full bg-crimsonInk/30 hover:bg-crimsonInk transition-all duration-300';
                 }
             }
 
-            if (slidesWrapper) {
-                slidesWrapper.classList.add('opacity-0', 'scale-[0.985]', 'pointer-events-none');
-                slidesWrapper.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto');
-            }
-
-            if (cover) {
-                cover.classList.remove('opacity-0', 'scale-[1.05]', 'pointer-events-none');
-                cover.classList.add('opacity-100', 'scale-100', 'pointer-events-auto');
+            const nav = document.getElementById('floatingBottomNav');
+            if (nav && (index > 0 || isInvitationOpened)) {
+                nav.classList.remove('hidden');
             }
         }
 
         function goToSlide(index) {
-            if (index <= 0) {
-                closeInvitation();
-                return;
+            if (index < 0) index = 0;
+            if (index >= TOTAL_SLIDES) index = 0;
+
+            const container = document.getElementById('verticalScrollContainer');
+            const targetEl = document.getElementById(`slide-${index}`);
+            if (container && targetEl) {
+                targetEl.classList.add('slide-active');
+                container.scrollTo({
+                    top: targetEl.offsetTop,
+                    behavior: 'smooth'
+                });
             }
-
-            if (index >= TOTAL_SLIDES) {
-                index = 1;
-            }
-
-            const prevIndex = currentSlide;
-            currentSlide = index;
-            slideProgress = 0;
-
-            for (let i = 1; i < TOTAL_SLIDES; i++) {
-                const slideEl = document.getElementById(`slide-${i}`);
-                const progEl = document.getElementById(`prog-${i}`);
-                const dotEl = document.getElementById(`dot-${i}`);
-
-                if (exitCleanupTimers[i]) {
-                    clearTimeout(exitCleanupTimers[i]);
-                    delete exitCleanupTimers[i];
-                }
-
-                if (i === currentSlide) {
-                    slideEl.classList.remove('slide-hidden', 'slide-exiting');
-                    void slideEl.offsetWidth;
-                    slideEl.classList.add('slide-active');
-                    if (dotEl) dotEl.className = 'w-4 h-2 rounded-full bg-crimsonInk transition-all duration-500';
-                } else if (i === prevIndex && prevIndex !== currentSlide) {
-                    slideEl.classList.remove('slide-active', 'slide-hidden');
-                    slideEl.classList.add('slide-exiting');
-                    if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
-
-                    exitCleanupTimers[i] = setTimeout(() => {
-                        if (currentSlide !== i) {
-                            slideEl.classList.remove('slide-exiting');
-                            slideEl.classList.add('slide-hidden');
-                        }
-                    }, TRANSITION_DURATION_MS);
-                } else {
-                    slideEl.classList.remove('slide-active', 'slide-exiting');
-                    slideEl.classList.add('slide-hidden');
-                    if (dotEl) dotEl.className = 'w-2 h-2 rounded-full bg-crimsonInk/30 transition-all duration-500';
-                }
-
-                if (progEl) {
-                    if (i < currentSlide) {
-                        progEl.style.width = '100%';
-                    } else if (i > currentSlide) {
-                        progEl.style.width = '0%';
-                    } else {
-                        progEl.style.width = isAutoSlide ? '0%' : '100%';
-                    }
-                }
-            }
+            setActiveIndicator(index);
         }
 
         function nextSlide() {
-            goToSlide(currentSlide + 1);
+            if (currentSlide + 1 >= TOTAL_SLIDES) {
+                goToSlide(0);
+            } else {
+                goToSlide(currentSlide + 1);
+            }
         }
 
         function prevSlide() {
-            if (currentSlide <= 1) {
-                closeInvitation();
+            if (currentSlide <= 0) {
+                goToSlide(0);
             } else {
                 goToSlide(currentSlide - 1);
             }
         }
 
-        function startAutoSlideTimer() {
-            stopAutoSlideTimer();
-            if (!isAutoSlide || !isInvitationOpened) return;
-
-            const tickMs = 50;
-            progressInterval = setInterval(() => {
-                if (!isAutoSlide || !isInvitationOpened || isTypingInput) return;
-
-                slideProgress += (tickMs / SLIDE_DURATION_MS) * 100;
-                const activeProgBar = document.getElementById(`prog-${currentSlide}`);
-                if (activeProgBar) {
-                    activeProgBar.style.width = `${Math.min(slideProgress, 100)}%`;
-                }
-
-                if (slideProgress >= 100) {
-                    nextSlide();
-                }
-            }, tickMs);
-        }
-
-        function stopAutoSlideTimer() {
-            if (progressInterval) {
-                clearInterval(progressInterval);
-                progressInterval = null;
-            }
-        }
-
-        // Navigasi Keyboard
+        // Navigasi Keyboard (Panah Atas / Bawah)
         document.addEventListener('keydown', (e) => {
-            if (!isInvitationOpened || isTypingInput) return;
-            if (e.key === 'ArrowRight') nextSlide();
-            else if (e.key === 'ArrowLeft') prevSlide();
-        });
-
-        // Touch Swipe
-        let touchStartX = 0;
-        let touchEndX = 0;
-        const touchArea = document.getElementById('slideTouchArea');
-
-        touchArea.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        touchArea.addEventListener('touchend', (e) => {
             if (isTypingInput) return;
-            touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 45) {
-                if (diff > 0) nextSlide();
-                else prevSlide();
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                prevSlide();
             }
-        }, { passive: true });
+        });
 
         // Hitung Mundur Menuju Sabtu, 2 Januari 2027 Pukul 19.30 WITA
         function updateCountdown() {
@@ -1412,8 +1235,30 @@
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // Muat ucapan & foto tersimpan saat halaman dibuka
+        // Muat ucapan & foto tersimpan saat halaman dibuka + aktifkan deteksi gulir vertikal
         window.addEventListener('DOMContentLoaded', () => {
+            const scrollContainer = document.getElementById('verticalScrollContainer');
+            const panels = document.querySelectorAll('.slide-panel');
+
+            if (scrollContainer && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('slide-active');
+                            const idx = Number(entry.target.getAttribute('data-slide-index') || 0);
+                            setActiveIndicator(idx);
+                        }
+                    });
+                }, {
+                    root: scrollContainer,
+                    threshold: 0.42
+                });
+
+                panels.forEach(panel => observer.observe(panel));
+            } else {
+                panels.forEach(panel => panel.classList.add('slide-active'));
+            }
+
             // Baca nama tamu dari URL (?to=Nama+Tamu atau ?guest=Nama+Tamu)
             try {
                 const urlParams = new URLSearchParams(window.location.search);
