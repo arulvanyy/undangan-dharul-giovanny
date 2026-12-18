@@ -211,6 +211,125 @@
         <div id="verticalScrollContainer" class="vertical-scroll-feed relative z-20 w-full h-full overflow-y-auto overflow-x-hidden flex flex-col">
 
             <!-- ================================================================= -->
+            <!-- BAGIAN 1 (Index 0): COVER UNDANGAN                                -->
+            <!-- ================================================================= -->
+            <section id="slide-0" data-slide-index="0" class="slide-panel slide-active min-h-full flex flex-col items-center justify-between px-5 pt-7 pb-10 text-center">
+
+                <!-- Judul Brush + Ilustrasi Cincin di atas "T" & Pita di huruf "G" -->
+                <div class="relative w-full max-w-[350px] pt-3 select-none">
+                    <!-- Cincin Berlian dengan Kilau di atas huruf T -->
+                    <svg class="w-12 h-12 text-crimsonInk absolute -top-2 left-2 sm:left-4 -rotate-12 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10 L15 16 M22 7 L21 14 M8 18 L14 19" />
+                        <path d="M26 22 L34 14 L44 14 L49 22 L36 35 Z" />
+                        <path d="M31 22 L36 16 L41 22" />
+                        <circle cx="36" cy="44" r="13" />
+                    </svg>
+
+                    <!-- Pita Halus terikat pada huruf G di GETTING -->
+                    <svg class="w-12 h-12 text-crimsonInk/85 absolute top-14 right-1 sm:right-3 rotate-6 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 30 C24 20, 12 22, 14 31 C16 39, 27 35, 32 30 Z" />
+                        <path d="M32 30 C40 20, 52 22, 50 31 C48 39, 37 35, 32 30 Z" />
+                        <circle cx="32" cy="31" r="2.8" />
+                        <path d="M30 34 C27 42, 22 48, 19 52 M34 34 C37 42, 41 48, 44 52" />
+                    </svg>
+
+                    <h1 class="brush-title text-[35px] sm:text-[43px] uppercase drop-shadow-[0_1px_0_rgba(143,29,24,0.14)]">
+                        THESE KIDS<br>ARE GETTING<br>MARRIED
+                    </h1>
+                </div>
+
+                <!-- Ilustrasi Mempelai Memegang 2 Bingkai Foto Polaroid di Wajah -->
+                <div class="relative w-full max-w-[260px] flex flex-col items-center my-0.5">
+                    <!-- Kilau Bintang Kecil di Sekitar Ilustrasi -->
+                    <span class="text-crimsonInk font-hand text-xl absolute left-2 top-8 select-none">✦</span>
+                    <span class="text-crimsonInk font-hand text-base absolute left-4 top-20 select-none">✧</span>
+                    <span class="text-crimsonInk font-hand text-xl absolute right-2 top-14 select-none">✦</span>
+                    <span class="text-crimsonInk font-hand text-sm absolute right-4 top-28 select-none">✧</span>
+
+                    <!-- 2 Bingkai Polaroid yang Dipegang -->
+                    <div class="relative z-10 grid grid-cols-2 gap-2 w-40 sm:w-44 -mb-2.5">
+                        <!-- Polaroid Kiri (Dharul) -->
+                        <div class="bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 -rotate-6">
+                            <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
+                                <img id="imgPolaroidLeft" src="gambarnew.jpeg" alt="Foto Polaroid Dharul" class="w-full h-full object-cover">
+                                <div id="placeholderPolaroidLeft" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
+                                    <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="18" cy="13" r="6" />
+                                        <path d="M7 31 C8 23, 28 23, 29 31" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Polaroid Kanan (Giovanny) -->
+                        <div class="bg-white p-1 pb-3.5 rounded-sm shadow-md border border-crimsonInk/25 rotate-6">
+                            <div class="w-full aspect-square bg-paperWarm overflow-hidden flex items-center justify-center relative">
+                                <img id="imgPolaroidRight" src="gambarbaru.jpeg" alt="Foto Polaroid Giovanny" class="w-full h-full object-cover">
+                                <div id="placeholderPolaroidRight" class="hidden flex-col items-center justify-center text-crimsonInk/75 p-1">
+                                    <svg class="w-7 h-7 opacity-75" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <circle cx="18" cy="13" r="6" />
+                                        <path d="M8 31 C9 23, 27 23, 28 31" />
+                                        <path d="M12 11 C12 6, 24 6, 24 11" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi Garis Tangan Mempelai Pria Berjas/Sneakers & Mempelai Wanita Bergaun -->
+                    <svg class="w-52 h-24 text-crimsonInk select-none pointer-events-none" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Lengan kiri memegang polaroid -->
+                        <path d="M74 2 L62 34 L82 44" />
+                        <!-- Jas & celana pria duduk -->
+                        <path d="M62 34 L108 34 L112 66 L82 66 L76 96 L58 96 L64 62 Z" fill="#8F1D18" fill-opacity="0.9" />
+                        <path d="M84 34 L88 48 L92 34" fill="#F7F3EE" />
+                        <path d="M76 96 L72 110 M58 96 L54 110" />
+                        <!-- Sneakers pria -->
+                        <path d="M51 110 L66 110 L68 115 L49 115 Z" />
+                        <path d="M69 110 L84 110 L86 115 L67 115 Z" />
+
+                        <!-- Lengan kanan memegang polaroid -->
+                        <path d="M166 2 L176 34 L152 44" />
+                        <!-- Gaun pengantin wanita -->
+                        <path d="M126 36 L168 36 L186 98 L112 98 Z" />
+                        <path d="M138 36 L142 54 L148 36" />
+                        <!-- Kaki & sepatu wanita -->
+                        <path d="M138 98 L138 112 M158 98 L158 112" />
+                        <path d="M132 112 L142 112 M152 112 L162 112" />
+                    </svg>
+                </div>
+
+                <!-- Nama Mempelai, Tanggal, Nama Tamu & Tombol Open Invitation -->
+                <div class="flex flex-col items-center w-full px-2">
+                    <p class="couple-name-fit text-inkBody text-center">
+                        Dharul &amp; Giovanny
+                    </p>
+                    <p class="hand-text font-bold text-xl sm:text-2xl text-inkBody tracking-wider mt-0.5 mb-2">
+                        02.01.27
+                    </p>
+
+                    <!-- Kotak Nama Tamu Dinamis (?to=Nama+Tamu) -->
+                    <div class="mb-3 px-4 py-1.5 rounded-xl bg-paperWarm/85 border border-crimsonInk/20 max-w-[280px]">
+                        <p class="font-sans text-[10px] text-inkMuted">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                        <p id="guestCoverName" class="hand-text font-bold text-sm sm:text-base text-crimsonInk truncate">Tamu Undangan</p>
+                    </div>
+
+                    <!-- Tombol Pill Merah Marun: Langsung Menyalakan Musik & Gulir ke Bagian 2 -->
+                    <button type="button" id="btnOpenInvitation" onclick="openInvitation()" class="btn-maroon-pulse inline-flex items-center justify-center px-8 py-2.5 rounded-xl bg-crimsonInk hover:bg-crimsonDeep text-paperCream font-hand text-xl sm:text-2xl tracking-wide cursor-pointer transition active:scale-95">
+                        Open Invitation
+                    </button>
+
+                    <!-- Pita Kecil Menggantung di Bawah Tombol -->
+                    <svg class="w-11 h-11 text-crimsonInk/85 mt-2 select-none pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 22 C24 14, 15 16, 17 24 C19 30, 28 27, 32 22 Z" />
+                        <path d="M32 22 C40 14, 49 16, 47 24 C45 30, 36 27, 32 22 Z" />
+                        <circle cx="32" cy="23" r="2.5" />
+                        <path d="M30 26 C27 36, 23 45, 20 52 M34 26 C37 36, 41 45, 44 52" />
+                    </svg>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
             <!-- BAGIAN 2 (Index 1): QS. AR-RUM: 21                                -->
             <!-- ================================================================= -->
             <article id="slide-1" data-slide-index="1" class="slide-panel min-h-full px-4 py-10 flex flex-col items-center justify-center text-center border-t border-crimsonInk/10">
